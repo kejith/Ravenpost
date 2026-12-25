@@ -42,7 +42,7 @@ Typing, read receipts, reactions and replies. Everybody else only ever receives 
 - `/raven` opens the window, `/raven Name text` writes to somebody, `/raven help` lists the rest
 - Turn off other whisper addons, or every whisper opens twice
 - In some fights the game locks chat for addons. Messages then stay in the default chat
-- English and German
+- English, German, Spanish, French, Portuguese (Brazil) and Russian
 - Found a bug? Please report it on [GitHub](https://github.com/kejith/Ravenpost/issues)
 
 *The pictures are rendered from the addon's own layout code, with made-up conversations.*

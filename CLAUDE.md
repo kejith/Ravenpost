@@ -4,7 +4,8 @@ Messenger addon for World of Warcraft: Forever (Interface 16001, Lua 5.1).
 
 ## Rules
 
-- Everything versioned is English; German exists only in `Locales.lua`. The English text is the key: `L["..."]`.
+- Everything versioned is English; other languages exist only in the catalogs (German in `Locales.lua`, the rest in
+  `Locale_<code>.lua`). The English text is the key: `L["..."]`. A new text needs every language, the tests check it.
 - Clean room: never read or copy code, art or sounds of WIM (all rights reserved) or of Telegram. No Telegram branding.
 - Privacy: no account numbers, private paths or character names in versioned files.
 - Explanations in the interface go behind the "?" of a setting, not into visible text.

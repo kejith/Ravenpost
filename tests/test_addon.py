@@ -969,7 +969,7 @@ class NativeLook(Case):
 
 
 class Layout(unittest.TestCase):
-    """Nothing sticks out or loses its room, in both languages, all themes, wide and narrow."""
+    """Nothing sticks out or loses its room, in every language, all themes, wide and narrow."""
 
     def no_overlap(self, sim, row, where):
         l1, b1, r1, t1 = sim.rect(row.help or row.title)
@@ -1075,6 +1075,22 @@ class Layout(unittest.TestCase):
 
     def test_german(self):
         self.check("deDE")
+
+    def test_spanish(self):
+        self.check("esES")
+
+    def test_french(self):
+        self.check("frFR")
+
+    def test_portuguese(self):
+        self.check("ptBR")
+
+    def test_russian(self):
+        self.check("ruRU")
+
+    def test_client_locale_picks_the_catalog(self):
+        for locale, guild in (("esMX", "Hermandad"), ("ruRU", "Гильдия"), ("itIT", "Guild")):
+            self.assertEqual(Game(locale).ns.L["Guild"], guild, locale)
 
 
 if __name__ == "__main__":

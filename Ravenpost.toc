@@ -2,6 +2,11 @@
 ## Title: Ravenpost
 ## Notes: A modern messenger for whispers, Battle.net and group chat: chat list, bubbles, history, search and reactions
 ## Notes-deDE: Ein moderner Messenger für Flüstern, Battle.net und Gruppenchat: Chatliste, Sprechblasen, Verlauf, Suche und Reaktionen
+## Notes-esES: Mensajería moderna para susurros, Battle.net y chats de grupo: lista de chats, burbujas, historial, búsqueda y reacciones
+## Notes-esMX: Mensajería moderna para susurros, Battle.net y chats de grupo: lista de chats, burbujas, historial, búsqueda y reacciones
+## Notes-frFR: Une messagerie moderne pour les chuchotements, Battle.net et les chats de groupe : liste de chats, bulles, historique, recherche et réactions
+## Notes-ptBR: Um mensageiro moderno para sussurros, Battle.net e chats de grupo: lista de conversas, balões, histórico, busca e reações
+## Notes-ruRU: Современный мессенджер для шёпота, Battle.net и групповых чатов: список чатов, пузыри сообщений, история, поиск и реакции
 ## Author: Kejith
 ## Version: 0.1.0
 ## IconTexture: Interface\AddOns\Ravenpost\Media\Logo
@@ -14,6 +19,10 @@
 ## X-Curse-Project-ID: 1903237
 
 Locales.lua
+Locale_esES.lua
+Locale_frFR.lua
+Locale_ptBR.lua
+Locale_ruRU.lua
 Core/Core.lua
 Core/Text.lua
 Core/Store.lua

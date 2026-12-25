@@ -20,7 +20,7 @@ chat list on the left and the conversation on the right.
 | Between Ravenpost users | Typing, read receipts, reactions, replies. Others only ever receive plain text |
 | Look | Five themes, one of them made of the game's own window frames, buttons and font over a translucent background; text size, scale, opacity, compact list; below 480 px the window turns into a single column |
 
-English and German.
+English, German, Spanish, French, Portuguese (Brazil) and Russian.
 
 | Group chat | Day theme | Settings |
 | --- | --- | --- |

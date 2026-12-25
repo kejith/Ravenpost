@@ -1,4 +1,5 @@
--- English text is the key; German is looked up here. tests/test_locales.py keeps both in step.
+-- English text is the key. German is here, the other languages are in Locale_<code>.lua, which load after this file.
+-- tests/test_locales.py keeps them all in step with the code.
 local _, ns = ...
 
 local deDE = {
@@ -305,7 +306,14 @@ local deDE = {
     ["WIM is active as well, so every whisper opens twice. Turn one of the two off in the addon list."] = "WIM ist auch aktiv, jedes Flüstern öffnet sich also doppelt. Schalte eines der beiden in der Addon-Liste aus.",
 }
 
-ns.L = setmetatable(GetLocale() == "deDE" and deDE or {}, {
-    __index = function(_, key) return key end,
+-- Looked up at the time of use, so the files that load after this one count as well.
+ns.translations = { deDE = deDE }
+-- Clients that share the texts of another one.
+local SHARED = { esMX = "esES" }
+local locale = SHARED[GetLocale()] or GetLocale()
+ns.L = setmetatable({}, {
+    __index = function(_, key)
+        local texts = ns.translations[locale]
+        return texts and texts[key] or key
+    end,
 })
-ns.deDE = deDE

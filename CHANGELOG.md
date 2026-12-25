@@ -16,4 +16,4 @@ First version.
 - Filters for texts, senders and strangers.
 - Typing, read receipts, reactions and replies between players who both use Ravenpost.
 - Five themes. The default one is made of the frames, buttons and font of the game's own windows.
-- English and German.
+- English, German, Spanish, French, Portuguese (Brazil) and Russian, following the language of the game.
