@@ -59,7 +59,8 @@ pictures of the addon in `docs/store` are fine).
 ## Releases
 
 As with the author's other addons: raise `## Version:` in `Ravenpost.toc`, give `CHANGELOG.md` a section `## [version] - date`,
-push to `main`. `ci.yml` tests and packages every push; a version without a tag gets one and `release.yml` publishes it to GitHub
+push to `beta`, which is tested and packaged but never released. Only when the user says so, bring `beta` to `main`
+(fast-forward). `ci.yml` tests and packages every push; on `main` a version without a tag gets one and `release.yml` publishes it to GitHub
 and CurseForge. Never tag by hand.
 
 The CurseForge page itself has no API, the user edits it. So before a release run `just store` and look at the new pictures,
