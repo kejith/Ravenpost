@@ -18,7 +18,8 @@ Messenger addon for World of Warcraft: Forever (Interface 16001, Lua 5.1).
 | `Main.lua` | Startup, slash commands, bindings, hand-over from the game's own chat input |
 | `tests/wowsim.lua` | Simulated client: anchors, sizes, timers, chat API. Unknown methods and globals are errors |
 | `tests/simhost.py` | Text measuring and painting for the simulation |
-| `scripts/build_media.py` | Generates all textures and sounds, and the fonts from Inter |
+| `scripts/build_media.py` | Generates textures and sounds, and the fonts from Inter |
+| `scripts/build_logo.py` | Draws the logo: `logo.png`, `Media/Logo`, the round `Media/Minimap` and the one-color `Icons/Mark` |
 
 Modules talk through `ns.Fire` / `ns.Listen` (`MESSAGE`, `INCOMING`, `CHATS`, `READ`, `SETTING`, `LOCK`, ...).
 
@@ -49,15 +50,24 @@ Modules talk through `ns.Fire` / `ns.Listen` (`MESSAGE`, `INCOMING`, `CHATS`, `R
 
 ## Commands
 
-The `forever` shots show the game's art only with an export in `build/gameart` (Blizzard's, never commit it).
+The `forever` shots show the game's art only with an export in `build/gameart` (Blizzard's, never commit it; finished
+pictures of the addon in `docs/store` are fine).
 
-`just check-fast`, `just check`, `just fmt`, `just shots`, `just images`, `just install`.
+`just check-fast`, `just check`, `just fmt`, `just shots`, `just images`, `just store`,
+`just store-status`, `just install`.
 
 ## Releases
 
 As with the author's other addons: raise `## Version:` in `Ravenpost.toc`, give `CHANGELOG.md` a section `## [version] - date`,
 push to `main`. `ci.yml` tests and packages every push; a version without a tag gets one and `release.yml` publishes it to GitHub
 and CurseForge. Never tag by hand.
+
+The CurseForge page itself has no API, the user edits it. So before a release run `just store` and look at the new pictures,
+adapt `docs/curseforge-description.md`, and after the release tell the user (`just store-status`):
+
+1. what changed, in two or three sentences;
+2. which pictures of `docs/store` to replace on CurseForge, by file name, or that all stay;
+3. whether the description changed, and if so the whole text of `docs/curseforge-description.md`, ready to paste.
 
 Nothing is released until `Ravenpost.toc` has `## X-Curse-Project-ID: <number>`. The repository also needs the secret
 `CF_API_TOKEN`. Wago works the same way with `## X-Wago-ID:` and `WAGO_API_TOKEN`.

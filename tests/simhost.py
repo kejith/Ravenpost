@@ -166,6 +166,12 @@ class Game:
 
     # Painting -------------------------------------------------------------------------------------------------------
 
+    def render(self, base):
+        """Paints the interface over a picture of 1366 x 768 units."""
+        for item in self.sim.Draw().values():
+            self.paint(base, item)
+        return base
+
     def screenshot(self, path, background=(38, 52, 44), crop=None):
         w, h = 1366 * SCALE, 768 * SCALE
         base = Image.new("RGB", (w, h), background)
@@ -173,8 +179,7 @@ class Game:
         for y in range(0, h, 4):
             t = y / h
             ground.rectangle((0, y, w, y + 4), fill=tuple(round(c * (1.25 - 0.6 * t)) for c in background))
-        for item in self.sim.Draw().values():
-            self.paint(base, item)
+        self.render(base)
         if crop:
             l, b, r, t = self.sim.rect(crop)
             base = base.crop((int(l - 30) * SCALE, int(768 - t - 30) * SCALE, int(r + 30) * SCALE, int(768 - b + 30) * SCALE))

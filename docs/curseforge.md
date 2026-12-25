@@ -11,33 +11,15 @@ Texts for creating the project. The upload itself is done by `release.yml`.
 | Logo | `logo.png` |
 | Game version | World of Warcraft: Forever (Interface 16001) |
 
-## Description
+The logo is scaled down to 400 x 400 by CurseForge.
 
-**Ravenpost puts whispers, Battle.net friends, guild and groups into one window**, with a chat list on the left and the
-conversation on the right. By default it looks like a window of the game itself.
+## Description and pictures
 
-**Chats**
+The text is in `curseforge-description.md`, the banner and the pictures are in `store/`. `just store` renews them,
+`just store-status` says what changed since the last release.
 
-- Whispers, Battle.net, guild, officers, party, raid, instance and communities; say/yell and channels on request
-- Folders, pins, mute, archive and drafts; any chat in a window of its own
-- Names in class color with level and presence, class, guild and zone in the info panel
-
-**Messages**
-
-- Bubbles with emoji, item links and clickable addresses
-- Long texts are split without breaking links; quick replies for what you write often
-- Search over the whole history, copy as text or BBCode
-
-**Notifications**
-
-- Window, toast or silent, chosen separately for the world, cities, instances and combat
-- Answer right inside the toast; one summary after a fight; do not disturb
-
-**With other Ravenpost users**: typing, read receipts, reactions and replies. Everybody else only ever receives plain text.
-
-**Good to know**
-
-- `/raven` opens the window, `/raven Name text` writes to somebody, `/raven help` lists the rest
-- Turn off other whisper addons, or every whisper opens twice
-- In some fights the game locks chat for addons. Messages then stay in the default chat
-- English and German; five themes
+1. **Images tab:** upload `1-window.jpg` to `5-themes.jpg`.
+2. **Description:** switch the editor to Markdown and paste the text. Its pictures come from this repository, so they are up
+   to date after every push without touching the page.
+3. If CurseForge does not show pictures from outside, replace the address of each one with that of the uploaded picture
+   (open it in the Images tab, copy the image address). Upload `banner.jpg` there as well in that case.
