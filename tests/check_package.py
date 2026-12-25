@@ -11,7 +11,8 @@ import zipfile
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 NAME = os.path.splitext(os.path.basename(glob.glob(os.path.join(ROOT, "*.toc"))[0]))[0]
-NOT_SHIPPED = ("tests/", "docs/", ".github/", "scripts/", "build/", "README.md", "CHANGELOG.md", "CLAUDE.md",
+# CHANGELOG.md may be there: builds outside of a release get one that the packager writes from the commits.
+NOT_SHIPPED = ("tests/", "docs/", ".github/", "scripts/", "build/", "README.md", "CLAUDE.md",
                "justfile", "logo.png", "stylua.toml", ".release-changelog.md", ".pkgmeta", ".git")
 
 
