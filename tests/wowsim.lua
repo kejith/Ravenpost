@@ -878,7 +878,10 @@ WHO_LIST_GUILD_FORMAT = host.whoGuildFormat
     or ("|Hplayer:%s|h[%s]|h: " .. (german and "Stufe" or "Level") .. " %d %s %s <%s> - %s")
 UISpecialFrames, SlashCmdList = {}, {}
 SOUNDKIT = { IG_CHARACTER_INFO_OPEN = 839 }
-PlaySound = function() end
+PlaySound = function(kit, channel)
+    assert(type(kit) == "number", "PlaySound wants a SoundKitID")
+    if channel == "Master" then Sim.sounds[#Sim.sounds + 1] = kit end
+end
 PlaySoundFile = function(f)
     assert(host.has_file(f), "missing sound " .. f)
     Sim.sounds[#Sim.sounds + 1] = f:match("([^\\]+)%.ogg$")

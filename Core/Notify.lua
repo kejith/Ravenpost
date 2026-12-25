@@ -5,16 +5,49 @@ local L = ns.L
 local Notify = { held = 0, heldChats = {} }
 ns.Notify = Notify
 
+-- A name is a file of the addon, a number a sound of the game (SoundKitID). `heading` starts a section of the menu.
 Notify.SOUNDS = {
+    { "none", L["None"] },
+    { heading = "Ravenpost" },
     { "Chime", L["Chime"] },
     { "Pop", L["Pop"] },
     { "Droplet", L["Droplet"] },
     { "Knock", L["Knock"] },
-    { "none", L["None"] },
+    { "Raven", L["Raven call"] },
+    { "Bell", L["Bell"] },
+    { "Harp", L["Harp"] },
+    { "Flute", L["Flute"] },
+    { "Glass", L["Glass"] },
+    { "Drum", L["Drum"] },
+    { heading = L["From the game"] },
+    { 3332, L["Somebody comes online"] },
+    { 3081, L["Whisper"] },
+    { 18019, L["Battle.net notice"] },
+    { 880, L["Invitation"] },
+    { 5274, L["Auction house"] },
+    { 8960, L["Ready check"] },
+    { 8959, L["Raid warning"] },
 }
 
+-- Which setting holds the sound for a kind of chat. Party, raid and everything else that is a group use `groupSound`.
+local SOUND_OF = {
+    whisper = "sound",
+    bn = "bnSound",
+    guild = "guildSound",
+    officer = "guildSound",
+    community = "guildSound",
+}
+
+function Notify.SoundFor(chat, mentioned)
+    return ns.settings[mentioned and "mentionSound" or SOUND_OF[chat.kind] or "groupSound"]
+end
+
 function Notify.Play(name)
-    if name and name ~= "none" then PlaySoundFile(ns.MEDIA .. "Sounds\\" .. name .. ".ogg", "Master") end
+    if type(name) == "number" then
+        PlaySound(name, "Master")
+    elseif name and name ~= "none" then
+        PlaySoundFile(ns.MEDIA .. "Sounds\\" .. name .. ".ogg", "Master")
+    end
 end
 
 -- "open", "toast" or "silent" for the place the player is in.
@@ -49,7 +82,7 @@ ns.Listen("INCOMING", function(chat, m, quiet)
         end
         return
     end
-    Notify.Play(group and not mentioned and ns.settings.groupSound or ns.settings.sound)
+    Notify.Play(Notify.SoundFor(chat, mentioned))
     if ns.settings.flash and FlashClientIcon then FlashClientIcon() end
     if reading then return end
     if mode == "open" and not group then
@@ -77,7 +110,7 @@ ns.On("PLAYER_REGEN_ENABLED", function()
         end
         Notify.held, Notify.heldChats = 0, {}
         if last then
-            Notify.Play(ns.settings.sound)
+            Notify.Play(Notify.SoundFor(last))
             ns.Fire("TOAST_SUMMARY", last, count, chats)
         end
     end)

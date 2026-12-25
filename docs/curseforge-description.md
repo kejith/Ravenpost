@@ -15,6 +15,8 @@
 
 Choose for the world, cities, instances and combat what a whisper may do: open its window, show a toast or stay silent. You can answer right inside the toast, and after a fight one summary tells you what you missed.
 
+Ten sounds of its own, from a chime to the call of a raven, and well-known ones of the game can be chosen separately for whispers, Battle.net friends, your name in a group, the guild and other groups.
+
 ![Toasts with an answer field and the notification settings](https://raw.githubusercontent.com/kejith/Ravenpost/main/docs/store/2-toasts.jpg)
 
 ## Any chat in its own window

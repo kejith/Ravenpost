@@ -58,7 +58,9 @@ local function arrangeRow(r, width)
     local help = r.help and 18 or 0
     r.title:SetWidth(0)
     local title, space = math.ceil(r.title:GetStringWidth()), width - 2 * MARGIN
-    if r.control.SetCompact then r.control:SetCompact(title + help + 10 + r.control:FullWidth() > space) end
+    if r.control.SetCompact then
+        r.control:SetCompact(r.control.long or title + help + 10 + r.control:FullWidth() > space)
+    end
     r.title:SetWidth(math.min(title, space - help))
     r.title:ClearAllPoints()
     r.control:ClearAllPoints()
@@ -151,20 +153,21 @@ local function buildNotify()
     choice(p, "whenInstance", L["In dungeons, raids and battlegrounds"], MODES, help)
     choice(p, "whenCombat", L["In combat"], MODES, L["Silent messages are summed up in one toast after the fight."])
     switch(p, "hideInCombat", L["Hide the window in combat"], L["It comes back after the fight."])
-    heading(p, L["Sound and toasts"])
-    local function sound(key, title)
-        row(
-            p,
-            title,
-            nil,
-            W.Choice(p, ns.Notify.SOUNDS, function() return ns.settings[key] end, function(v)
-                Store.Set(key, v)
-                ns.Notify.Play(v)
-            end)
-        )
+    heading(p, L["Sounds"])
+    local function sound(key, title, about)
+        local control = W.Choice(p, ns.Notify.SOUNDS, function() return ns.settings[key] end, function(v)
+            Store.Set(key, v)
+            ns.Notify.Play(v)
+        end)
+        control.long = true
+        row(p, title, about, control)
     end
+    local groups = L["Only heard when you are notified for every group message."]
     sound("sound", L["Whispers"])
-    sound("groupSound", L["Groups"])
+    sound("bnSound", L["Battle.net friends"])
+    sound("mentionSound", L["Your name in a group"])
+    sound("guildSound", L["Guild and communities"], groups)
+    sound("groupSound", L["Party, raid and channels"], groups)
     switch(p, "sentSound", L["Sound when sending"])
     switch(
         p,
@@ -172,6 +175,7 @@ local function buildNotify()
         L["Notify for every group message"],
         L["When off, groups only notify when somebody writes your name."]
     )
+    heading(p, L["Toasts"])
     choice(p, "toastCorner", L["Toast position"], {
         { "TOPLEFT", L["Top left"] },
         { "TOPRIGHT", L["Top right"] },

@@ -313,16 +313,63 @@ def tone(freqs, length, decay, glide=0.0, harmonics=((1, 1.0),)):
     return out / np.abs(out).max() * 0.55
 
 
-def sounds():
+def caw(length=0.62):
+    """Two short calls of a raven: a rough voice with formants that sinks at the end of each call."""
+    t = np.arange(int(RATE * length)) / RATE
+    rng = np.random.default_rng(3)
+    out = np.zeros_like(t)
+    for start, span, pitch in ((0.0, 0.24, 1.0), (0.31, 0.28, 0.92)):
+        x = np.clip((t - start) / span, 0, 1)
+        env = np.where((t >= start) & (x < 1), np.sin(np.pi * x**0.6) ** 0.7, 0)
+        f = pitch * (430 + 90 * np.sin(np.pi * x) - 120 * x)
+        # A slow, irregular flutter of the voice makes it hoarse.
+        flutter = np.interp(t, np.linspace(0, length, 90), rng.normal(0, 1, 90))
+        phase = 2 * np.pi * np.cumsum(f * (1 + 0.035 * flutter)) / RATE
+        voice = np.zeros_like(t)
+        for h in range(1, 15):
+            loud = np.exp(-(((f * h - 1250) / 420) ** 2)) + 0.55 * np.exp(-(((f * h - 2500) / 600) ** 2)) + 0.18 / h
+            voice += loud * np.sin(phase * h)
+        rasp = 0.62 + 0.38 * np.sign(np.sin(phase / 6)) * np.abs(np.sin(phase / 6)) ** 0.5
+        out += env * voice * rasp
+    noise = np.convolve(rng.normal(0, 1, len(t)), np.hanning(9) / 4, "same")
+    out += noise * np.abs(out) * 0.18
+    out *= np.minimum((length - t) * 60, 1)
+    return out / np.abs(out).max() * 0.55
+
+
+def flute(notes, length):
+    """Soft notes one after the other, with breath and a little vibrato."""
+    t = np.arange(int(RATE * length)) / RATE
+    breath = np.convolve(np.random.default_rng(5).normal(0, 1, len(t)), np.hanning(25) / 12, "same")
+    out = np.zeros_like(t)
+    for start, span, f in notes:
+        x = t - start
+        env = np.clip(x / 0.035, 0, 1) * np.clip((start + span - t) / 0.12, 0, 1)
+        phase = 2 * np.pi * f * x + 0.12 * np.sin(2 * np.pi * 5.5 * x)
+        out += env * (np.sin(phase) + 0.22 * np.sin(2 * phase) + 0.07 * np.sin(3 * phase) + 0.05 * breath)
+    # Held notes sound louder than the others, which fade right away.
+    return out / np.abs(out).max() * 0.24
+
+
+def sounds(only=None):
     bell = ((1, 1.0), (2.76, 0.35), (5.4, 0.12))
+    string = tuple((h, 0.62 ** (h - 1)) for h in range(1, 7))
     todo = {
         "Pop": tone([(0, 420)], 0.22, 26, glide=2600),
         "Chime": tone([(0, 880), (0.09, 1318.5)], 0.9, 6.5, harmonics=bell),
         "Knock": tone([(0, 190), (0.13, 160)], 0.4, 34, harmonics=((1, 1.0), (2.3, 0.4))),
         "Droplet": tone([(0, 1250), (0.08, 940)], 0.4, 17, glide=-1500),
+        "Raven": caw(),
+        "Bell": tone([(0, 392)], 1.5, 3.4, harmonics=((0.5, 0.35), (1, 1.0), (1.19, 0.3), (2.0, 0.45), (2.74, 0.25), (4.1, 0.1))),
+        "Harp": tone([(0, 523.3), (0.07, 659.3), (0.14, 784), (0.21, 1046.5)], 1.0, 5.5, harmonics=string),
+        "Flute": flute([(0, 0.2, 784), (0.17, 0.42, 1174.7)], 0.62),
+        "Glass": tone([(0, 2093), (0.06, 2637)], 0.7, 9, harmonics=((1, 1.0), (2.32, 0.4), (4.25, 0.15))),
+        "Drum": tone([(0, 118), (0.16, 118), (0.27, 150)], 0.6, 15, glide=-60, harmonics=((1, 1.0), (1.59, 0.5), (2.14, 0.3), (2.9, 0.12))),
         "Sent": tone([(0, 640)], 0.14, 38, glide=3400) * 0.5,
     }
     for name, data in todo.items():
+        if only and name not in only:
+            continue
         soundfile.write(MEDIA / "Sounds" / f"{name}.ogg", data.astype("float32"), RATE, format="OGG", subtype="VORBIS")
 
 
@@ -342,7 +389,11 @@ def fonts(source):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--font")
+    ap.add_argument("--sounds", nargs="+", metavar="NAME", help="only write these sounds")
     args = ap.parse_args()
+    if args.sounds:
+        sounds(args.sounds)
+        raise SystemExit
     surfaces()
     icons()
     emojis()

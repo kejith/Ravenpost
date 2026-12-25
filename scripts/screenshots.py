@@ -81,6 +81,15 @@ def main():
         store.Set("theme", theme)
         game.advance(0.5)
         game.screenshot(out / f"theme-{theme}.png", crop=frame)
+    ns.UI.OpenSettings("notify")
+    game.advance(0.3)
+    control = [r.control for r in ns.SettingsPage.pages.notify["items"].values() if r.control and r.control.long][0]
+    opener = list(control.children.values())[-1]
+    opener.Click(opener)
+    game.screenshot(out / "forever-sounds.png", crop=frame)
+    ns.W.HideMenu()
+    ns.UI.CloseSettings()
+
     # The native look replaces the frames and controls as well.
     ns.UI.OpenSettings("look")
     game.advance(0.5)

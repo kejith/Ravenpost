@@ -440,6 +440,40 @@ class Notifications(Case):
         self.open("w:knarx")
         self.assertEqual(self.chat("w:mirelle").unread, 1)
 
+    def test_every_kind_of_message_has_its_own_sound(self):
+        for key, name in (("sound", "Raven"), ("bnSound", "Flute"), ("mentionSound", "Drum"), ("guildSound", "Glass"), ("groupSound", "Pop")):
+            self.store.Set(key, name)
+        self.store.Set("notifyGroups", True)
+        me = self.ns.PlayerName()
+        self.whisper("hi")
+        self.sim.Chat("BN_WHISPER", "hi", "|Kq1|k", self.game.lua.table_from({"bn": 5}))
+        self.sim.Chat("GUILD", f"where is {me}?", "Falkrin-Rabenfels")
+        self.sim.Chat("GUILD", "hi", "Falkrin-Rabenfels")
+        self.sim.Chat("PARTY", "hi", "Falkrin-Rabenfels")
+        self.assertEqual(values(self.sim.sounds), ["Raven", "Flute", "Drum", "Glass", "Pop"])
+
+    def test_every_sound_can_be_played_and_starts_as_a_known_one(self):
+        names = [s[1] for s in values(self.ns.Notify.SOUNDS) if not s.heading]
+        for name in names:
+            self.ns.Notify.Play(name)
+        self.assertEqual(values(self.sim.sounds), names[1:])
+        self.assertIn(3332, names)
+        for key in ("sound", "bnSound", "mentionSound", "guildSound", "groupSound"):
+            self.assertIn(self.ns.settings[key], names)
+
+    def test_a_sound_of_the_game_is_picked_from_the_menu(self):
+        self.ns.UI.OpenSettings("notify")
+        control = next(r.control for r in values(self.ns.SettingsPage.pages.notify["items"]) if r.title.GetText(r.title) == "Whispers")
+        button = values(control.children)[-1]
+        button.Click(button)
+        rows = [r for r in values(self.game.g.RavenpostMenu.rows) if r.IsShown(r)]
+        heading = next(r for r in rows if r.label.GetText(r.label) == "From the game")
+        self.assertFalse(heading.mouse)
+        entry = next(r for r in rows if r.label.GetText(r.label) == "Somebody comes online")
+        entry.Click(entry)
+        self.whisper("hi")
+        self.assertEqual((self.ns.settings.sound, values(self.sim.sounds)), (3332, [3332, 3332]))
+
     def test_do_not_disturb(self):
         self.store.Set("dnd", True)
         self.whisper("one")

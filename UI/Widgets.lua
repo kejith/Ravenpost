@@ -462,7 +462,7 @@ local function menuRow(index)
     return row
 end
 
--- items = { { text, icon, run or command, danger }, ... }; a command is a slash command of the game.
+-- items = { { text, icon, run or command, danger, heading }, ... }; a command is a slash command of the game.
 -- opts.reactions = function(emoji) adds a row of quick reactions.
 function W.Menu(items, opts)
     if not menu then buildMenu() end
@@ -501,10 +501,11 @@ function W.Menu(items, opts)
     for i, item in ipairs(items) do
         local row = menuRow(i)
         row.item = item
+        row:EnableMouse(not item.heading)
         row.command:SetShown(item.command ~= nil)
         if item.command then row.command:SetAttribute("macrotext", item.command) end
         row.label:SetText(item.text)
-        Theme.Paint(row.label, item.danger and "danger" or "text")
+        Theme.Paint(row.label, item.heading and "accent" or item.danger and "danger" or "text")
         Theme.Paint(row.icon, item.danger and "danger" or "muted")
         row.icon:SetShown(item.icon ~= nil and item.icon ~= "Blank")
         if row.icon:IsShown() then W.SetIcon(row.icon, item.icon) end
@@ -660,8 +661,13 @@ function W.Switch(parent, get, set)
     return b
 end
 
--- Segments side by side; options = { { value, label }, ... }. SetCompact turns them into one button with a menu.
-function W.Choice(parent, options, get, set)
+-- Segments side by side; options = { { value, label }, ... }. SetCompact turns them into one button with a menu, where
+-- an option { heading = text } starts a section.
+function W.Choice(parent, entries, get, set)
+    local options = {}
+    for _, entry in ipairs(entries) do
+        if not entry.heading then options[#options + 1] = entry end
+    end
     local f = CreateFrame("Frame", nil, parent)
     f:SetHeight(20)
     f.bg = W.Box(f, "field", "border")
@@ -688,12 +694,13 @@ function W.Choice(parent, options, get, set)
     one.icon:SetPoint("RIGHT", -6, 0)
     one:SetScript("OnClick", function(self)
         local list = {}
-        for _, option in ipairs(options) do
-            list[#list + 1] = {
-                text = option[2],
-                icon = get() == option[1] and "Check" or "Blank",
-                run = function() pick(option[1]) end,
-            }
+        for _, option in ipairs(entries) do
+            list[#list + 1] = option.heading and { text = option.heading, heading = true }
+                or {
+                    text = option[2],
+                    icon = get() == option[1] and "Check" or "Blank",
+                    run = function() pick(option[1]) end,
+                }
         end
         W.Menu(list, { anchor = self })
     end)
