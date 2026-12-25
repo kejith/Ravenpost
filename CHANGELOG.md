@@ -1,5 +1,18 @@
 # Changelog
 
-## 0.1.0
+All notable changes to Ravenpost. The section of a version becomes the text of its release on GitHub and CurseForge.
 
-First version. Tested in a simulated client only, not yet in the game.
+## [Unreleased]
+
+## [0.1.0] - 2026-12-25
+
+First version.
+
+- Whispers, Battle.net, guild and group chats in one window with a chat list, folders, pins, archive and drafts. Every whisper can have a window of its own.
+- Message bubbles with emoji, item links, clickable addresses and class colors. Level, class, guild and zone come from the game, also from `/who`.
+- Open, toast or silent, chosen separately for the world, cities, instances and combat, with answers right inside the toast.
+- History with search, deletion by message, day or chat, limits by count and age, and copying as text or BBCode.
+- Filters for texts, senders and strangers.
+- Typing, read receipts, reactions and replies between players who both use Ravenpost.
+- Five themes. The default one is made of the frames, buttons and font of the game's own windows.
+- English and German.

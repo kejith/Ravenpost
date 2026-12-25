@@ -1,10 +1,15 @@
-# Packaging with https://github.com/BigWigsMods/packager
+# Packaging for CurseForge, Wago and GitHub releases (https://github.com/BigWigsMods/packager).
 package-as: Ravenpost
 enable-nolib-creation: no
+
+manual-changelog:
+  filename: .release-changelog.md
+  markup-type: markdown
 
 ignore:
   - README.md
   - CHANGELOG.md
+  - .release-changelog.md
   - CLAUDE.md
   - logo.png
   - stylua.toml

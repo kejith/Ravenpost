@@ -52,3 +52,12 @@ Modules talk through `ns.Fire` / `ns.Listen` (`MESSAGE`, `INCOMING`, `CHATS`, `R
 The `forever` shots show the game's art only with an export in `build/gameart` (Blizzard's, never commit it).
 
 `just check-fast`, `just check`, `just fmt`, `just shots`, `just images`, `just install`.
+
+## Releases
+
+As with the author's other addons: raise `## Version:` in `Ravenpost.toc`, give `CHANGELOG.md` a section `## [version] - date`,
+push to `main`. `ci.yml` tests and packages every push; a version without a tag gets one and `release.yml` publishes it to GitHub
+and CurseForge. Never tag by hand.
+
+Nothing is released until `Ravenpost.toc` has `## X-Curse-Project-ID: <number>`. The repository also needs the secret
+`CF_API_TOKEN`. Wago works the same way with `## X-Wago-ID:` and `WAGO_API_TOKEN`.

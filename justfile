@@ -14,6 +14,7 @@ check-fast:
 
 # Full check, what CI runs
 check: check-fast
+    python3 tests/check_changelog.py
     stylua --check .
     uv run scripts/screenshots.py > /dev/null
 
