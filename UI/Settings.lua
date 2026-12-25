@@ -152,7 +152,12 @@ local function buildNotify()
     choice(p, "whenCity", L["In a city or inn"], MODES, help)
     choice(p, "whenInstance", L["In dungeons, raids and battlegrounds"], MODES, help)
     choice(p, "whenCombat", L["In combat"], MODES, L["Silent messages are summed up in one toast after the fight."])
-    switch(p, "hideInCombat", L["Hide the window in combat"], L["It comes back after the fight."])
+    switch(
+        p,
+        "hideInCombat",
+        L["Hide the window in combat"],
+        L["It comes back after the fight. A whisper that would open a window shows as a toast until then."]
+    )
     heading(p, L["Sounds"])
     local function sound(key, title, about)
         local control = W.Choice(p, ns.Notify.SOUNDS, function() return ns.settings[key] end, function(v)
@@ -173,7 +178,7 @@ local function buildNotify()
         p,
         "notifyGroups",
         L["Notify for every group message"],
-        L["When off, groups only notify when somebody writes your name."]
+        L["When off, groups only notify, and only count on the minimap button, when somebody writes your name."]
     )
     heading(p, L["Toasts"])
     choice(p, "toastCorner", L["Toast position"], {

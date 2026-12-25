@@ -7,7 +7,7 @@
 -- }
 -- chat = { key, kind, name, target, messages, unread, last, pinned, muted, archived, draft, class, level }
 -- message = { t = epoch, x = text, s = sender, o = own, c = class, k = "sys", q = { s, x }, r = { emoji = { names } },
---             st = 0 waiting, 1 sent, 2 read, 3 failed }
+--             st = 0 waiting, 1 sent, 2 read, 3 failed, n = names the player }
 local _, ns = ...
 local L = ns.L
 
@@ -185,6 +185,30 @@ function Store.Unread(folder)
         end
     end
     return loud, quiet
+end
+
+-- What the minimap button counts: whispers, and of the groups only what names the player, unless every group
+-- message is to be notified.
+function Store.Calls()
+    local count = 0
+    for _, chat in ipairs(Store.List("all")) do
+        if chat.unread > 0 and not chat.muted then
+            if not Store.IsGroup(chat) or ns.settings.notifyGroups then
+                count = count + chat.unread
+            else
+                local left = chat.unread
+                for i = #chat.messages, 1, -1 do
+                    local m = chat.messages[i]
+                    if left == 0 then break end
+                    if not m.o and m.k ~= "sys" then
+                        left = left - 1
+                        if m.n then count = count + 1 end
+                    end
+                end
+            end
+        end
+    end
+    return count
 end
 
 function Store.MarkRead(chat)

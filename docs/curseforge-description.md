@@ -13,7 +13,7 @@
 
 ## Quiet when it matters
 
-Choose for the world, cities, instances and combat what a whisper may do: open its window, show a toast or stay silent. You can answer right inside the toast, and after a fight one summary tells you what you missed.
+Choose for the world, cities, instances and combat what a whisper may do: open its window, show a toast or stay silent. You can answer right inside the toast, and after a fight one summary tells you what you missed. While windows are hidden in combat, none opens until the fight is over.
 
 Ten sounds of its own, from a chime to the call of a raven, and well-known ones of the game can be chosen separately for whispers, Battle.net friends, your name in a group, the guild and other groups.
 

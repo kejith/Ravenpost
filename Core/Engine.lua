@@ -145,6 +145,7 @@ function Engine.Handle(event, ...)
         s = def.kind == "bn" and chat.name or ns.CleanName(sender),
         c = player and player.classFile or nil,
     }
+    if Store.IsGroup(chat) and ns.Notify.Mentions(text) then m.n = true end
     -- Counted before the message is announced: a visible chat marks itself read again right away.
     chat.unread = chat.unread + 1
     local known = def.kind ~= "whisper" or ns.Players.IsKnown(sender, chat)

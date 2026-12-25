@@ -50,11 +50,22 @@ function Notify.Play(name)
     end
 end
 
+-- Whether a group message calls the player by name.
+function Notify.Mentions(text)
+    local me = ns.Lower((UnitName("player")) or "\0")
+    return ns.Lower(ns.Text.Plain(text)):find(me, 1, true) ~= nil
+end
+
+local function fighting() return InCombatLockdown() or UnitAffectingCombat("player") end
+
+-- Chats whose window would have opened while the screen is kept clear for a fight.
+local waiting = {}
+
 -- "open", "toast" or "silent" for the place the player is in.
 function Notify.Mode()
     local s = ns.settings
     if s.dnd then return "silent" end
-    if InCombatLockdown() or UnitAffectingCombat("player") then return s.whenCombat end
+    if fighting() then return s.whenCombat end
     local inside, kind = IsInInstance()
     if inside and kind ~= "none" then return s.whenInstance end
     if IsResting() then return s.whenCity end
@@ -69,8 +80,7 @@ ns.Listen("INCOMING", function(chat, m, quiet)
         -- The window of a whisper may stand open unnoticed. Only while writing in it no sound is needed.
         if group or ns.UI.IsWriting(chat) then return end
     end
-    local mentioned = group
-        and ns.Lower(ns.Text.Plain(m.x)):find(ns.Lower((UnitName("player")) or "\0"), 1, true) ~= nil
+    local mentioned = group and m.n == true
     if quiet or chat.muted or (group and not ns.settings.notifyGroups and not mentioned) then return end
 
     local mode = Notify.Mode()
@@ -85,7 +95,12 @@ ns.Listen("INCOMING", function(chat, m, quiet)
     Notify.Play(Notify.SoundFor(chat, mentioned))
     if ns.settings.flash and FlashClientIcon then FlashClientIcon() end
     if reading then return end
-    if mode == "open" and not group then
+    local opens = mode == "open" and not group
+    if opens and ns.settings.hideInCombat and fighting() then
+        waiting[chat.key] = chat
+        opens = false
+    end
+    if opens then
         -- Without the keyboard: whoever is running must not end up typing.
         ns.UI.OpenWindow(chat, false)
     else
@@ -97,9 +112,22 @@ ns.Listen("SENT", function()
     if ns.settings.sentSound then Notify.Play("Sent") end
 end)
 
--- After the fight: one summary instead of a pile of toasts.
+local function openWaiting()
+    -- The next fight has begun already: they wait for its end.
+    if fighting() then return end
+    local list = waiting
+    waiting = {}
+    if ns.settings.dnd then return end
+    for key, chat in pairs(list) do
+        -- Answered in the toast, muted or deleted in the meantime: nothing to show any more.
+        if chat.unread > 0 and not chat.muted and ns.Store.Find(key) == chat then ns.UI.OpenWindow(chat, false) end
+    end
+end
+
+-- After the fight: the windows that waited, and one summary instead of a pile of toasts.
 ns.On("PLAYER_REGEN_ENABLED", function()
     C_Timer.After(1, function()
+        openWaiting()
         if Notify.held == 0 or Notify.Mode() == "silent" then return end
         local count, chats, last = 0, 0, nil
         for _, chat in pairs(Notify.heldChats) do

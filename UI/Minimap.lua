@@ -26,8 +26,7 @@ end
 local function refresh()
     if not button then return end
     button:SetShown(not ns.settings.minimapHide)
-    local loud = ns.Store.Unread("all")
-    button.badge:Set(loud)
+    button.badge:Set(ns.Store.Calls())
     button.icon:SetDesaturated(ns.settings.dnd == true)
 end
 

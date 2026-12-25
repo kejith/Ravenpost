@@ -474,6 +474,19 @@ class Notifications(Case):
         self.whisper("hi")
         self.assertEqual((self.ns.settings.sound, values(self.sim.sounds)), (3332, [3332, 3332]))
 
+    def test_minimap_counts_whispers_and_your_name_only(self):
+        badge = self.ns.minimapButton.badge
+        shown = lambda: badge.text.GetText(badge.text) if badge.IsShown(badge) else None
+        self.sim.Chat("GUILD", "anyone for the dungeon?", "Falkrin-Rabenfels")
+        self.assertIsNone(shown())
+        self.sim.Chat("GUILD", f"where is {self.ns.PlayerName()}?", "Falkrin-Rabenfels")
+        self.sim.Chat("GUILD", "never mind", "Falkrin-Rabenfels")
+        self.assertEqual(shown(), "1")
+        self.whisper("hi")
+        self.assertEqual(shown(), "2")
+        self.store.Set("notifyGroups", True)
+        self.assertEqual(shown(), "4")
+
     def test_do_not_disturb(self):
         self.store.Set("dnd", True)
         self.whisper("one")
@@ -500,13 +513,17 @@ class OwnWindow(Case):
 
     toasts_only = False
 
+    def fight(self, on=True):
+        self.sim.state.combat = on
+        self.sim.Fire("PLAYER_REGEN_DISABLED" if on else "PLAYER_REGEN_ENABLED")
+        if not on:
+            self.game.advance(1.2)
+
     def test_every_situation(self):
-        for change in ({}, {"resting": True}, {"instance": "party"}, {"combat": True}):
+        for change in ({}, {"resting": True}, {"instance": "party"}):
             self.setUp()
             for key, value in change.items():
                 self.sim.state[key] = value
-            if change.get("combat"):
-                self.sim.Fire("PLAYER_REGEN_DISABLED")
             self.whisper("one")
             pop = self.pop("w:mirelle")
             self.assertTrue(pop.IsShown(pop), change)
@@ -552,17 +569,47 @@ class OwnWindow(Case):
         self.assertEqual(list(self.ns.UI.pops), ["w:knarx"])
         self.assertEqual(self.ns.UI.frame.pane.chat.key, "w:mirelle")
 
+    def test_no_window_opens_in_a_fight_that_clears_the_screen(self):
+        self.fight()
+        self.whisper("one")
+        self.assertIsNone(self.pop("w:mirelle"))
+        self.assertEqual((len(self.toasts()), values(self.sim.sounds)), (1, ["Chime"]))
+        self.fight(False)
+        pop = self.pop("w:mirelle")
+        self.assertTrue(pop.IsShown(pop))
+        self.assertIsNone(self.sim.focus)
+
+    def test_window_opens_in_a_fight_when_nothing_is_hidden(self):
+        self.store.Set("hideInCombat", False)
+        self.fight()
+        self.whisper("one")
+        pop = self.pop("w:mirelle")
+        self.assertTrue(pop.IsShown(pop))
+        self.assertEqual(len(self.toasts()), 0)
+
+    def test_a_whisper_answered_in_the_fight_opens_nothing_afterwards(self):
+        self.fight()
+        self.whisper("one")
+        toast = self.toasts()[0]
+        toast.reply.Click(toast.reply)
+        toast.edit.Type(toast.edit, "yes")
+        toast.edit.Press(toast.edit, "Enter")
+        self.fight(False)
+        self.assertIsNone(self.pop("w:mirelle"))
+
     def test_window_closed_in_combat_stays_closed(self):
         self.whisper("one")
-        self.sim.state.combat = True
-        self.sim.Fire("PLAYER_REGEN_DISABLED")
+        self.fight()
         pop = self.pop("w:mirelle")
         self.assertFalse(pop.IsShown(pop))
         self.whisper("two")
+        self.assertFalse(pop.IsShown(pop))
+        toast = self.toasts()[0]
+        toast.Click(toast)
+        pop = self.pop("w:mirelle")
         self.assertTrue(pop.IsShown(pop))
         pop.Hide(pop)
-        self.sim.state.combat = False
-        self.sim.Fire("PLAYER_REGEN_ENABLED")
+        self.fight(False)
         self.assertFalse(pop.IsShown(pop))
 
     def test_toast_click_opens_the_own_window(self):

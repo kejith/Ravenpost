@@ -10,7 +10,7 @@ First version.
 
 - Whispers, Battle.net, guild and group chats in one window with a chat list, folders, pins, archive and drafts. Every whisper can have a window of its own.
 - Message bubbles with emoji, item links, clickable addresses and class colors. Level, class, guild and zone come from the game, also from `/who`.
-- Open, toast or silent, chosen separately for the world, cities, instances and combat, with answers right inside the toast.
+- Open, toast or silent, chosen separately for the world, cities, instances and combat, with answers right inside the toast. While the window is hidden in combat, a whisper waits as a toast and its window opens after the fight. The minimap button counts whispers and messages that name you, not all group chatter.
 - Ten sounds of its own and seven of the game, chosen separately for whispers, Battle.net friends, your name in a group, the guild and other groups.
 - History with search, deletion by message, day or chat, limits by count and age, and copying as text or BBCode.
 - Filters for texts, senders and strangers.
