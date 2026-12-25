@@ -10,6 +10,8 @@
 ## AddonCompartmentFuncOnEnter: Ravenpost_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: Ravenpost_OnCompartmentLeave
 ## SavedVariables: RavenpostDB
+## X-Website: https://github.com/kejith/Ravenpost
+## X-Curse-Project-ID: 1903237
 
 Locales.lua
 Core/Core.lua
