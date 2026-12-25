@@ -433,6 +433,10 @@ function Texture:SetAtlas(name, useSize)
 end
 function Texture:SetTexCoord(l, r, t, b) self.coords = { l, r, t, b } end
 function Texture:SetBlendMode() end
+function Texture:SetDesaturated(on)
+    assert(type(on) == "boolean")
+    self.gray = on
+end
 function Texture:SetVertexColor(r, g, b, a)
     self.color = { r, g, b, a or 1 }
     self.gradient = nil

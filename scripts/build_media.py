@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow", "numpy", "soundfile", "fonttools"]
 # ///
-"""Draws every texture and synthesizes every sound of the addon. All art is original and made by this script.
+"""Draws the textures and synthesizes the sounds of the addon, apart from the logo (build_logo.py). All art is original.
 
     uv run scripts/build_media.py [--font path/to/Inter[opsz,wght].ttf]
 
@@ -132,22 +132,6 @@ def icons():
     icon("Eraser", lambda p: (p.line((4, 14), (13, 5), (20, 12), (12, 20), (8, 20), (4, 14)), p.line((9, 9.5), (16, 16)), p.line((12, 20), (20, 20))))
     icon("Bolt", lambda p: p.poly((13.5, 2.5), (5, 13.5), (11, 13.5), (10, 21.5), (19, 10), (12.8, 10)))
     icon("Moon", lambda p: (p.dot(11, 12, 8.5), p.cut(15.5, 9, 7)))
-
-    # App mark: an envelope carried by a wing, white on a transparent ground.
-    def mark(p):
-        p.box(3, 9, 16, 19, 1.4, w=1.7)
-        p.line((3.8, 10.2), (9.5, 14.8), (15.2, 10.2), w=1.6)
-        p.poly((13, 9), (15, 5.5), (22.5, 2.5), (21, 6), (22, 6.2), (19.6, 9), (20.4, 9.6), (17.4, 12), (16.6, 9.6))
-
-    icon("Mark", mark)
-    logo = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
-    grad = Image.linear_gradient("L").resize((400, 400))
-    disc = Image.composite(Image.new("RGBA", (400, 400), (58, 44, 104, 255)), Image.new("RGBA", (400, 400), (125, 97, 209, 255)), grad)
-    logo.paste(disc, (0, 0), shape(400, lambda d, s: d.rounded_rectangle((0, 0, 400 * s - 1, 400 * s - 1), 88 * s, fill=255)))
-    m = Image.open(MEDIA / "Icons/Mark.tga").resize((270, 270), Image.LANCZOS)
-    logo.alpha_composite(m, (58, 68))
-    logo.save(ROOT / "logo.png")
-    save(logo.resize((64, 64), Image.LANCZOS), "Logo")
 
 
 # --- Emoji ----------------------------------------------------------------------------------------------------
