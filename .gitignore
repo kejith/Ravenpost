@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.zip
+build/
+.release/
+.release-changelog.md
+CLAUDE.local.md

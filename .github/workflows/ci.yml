@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - name: Run the addon in the simulated client
+        run: |
+          for t in tests/test_*.py; do echo "==> $t"; uv run "$t"; done
+          uv run scripts/screenshots.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: build/shots
+      - name: Check formatting
+        uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: latest
+          args: --check .

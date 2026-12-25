@@ -1,0 +1,14 @@
+# Packaging with https://github.com/BigWigsMods/packager
+package-as: Ravenpost
+enable-nolib-creation: no
+
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - CLAUDE.md
+  - logo.png
+  - stylua.toml
+  - docs
+  - tests
+  - scripts
+  - justfile

@@ -1,0 +1,35 @@
+## Interface: 16001
+## Title: Ravenpost
+## Notes: A modern messenger for whispers, Battle.net and group chat: chat list, bubbles, history, search and reactions
+## Notes-deDE: Ein moderner Messenger für Flüstern, Battle.net und Gruppenchat: Chatliste, Sprechblasen, Verlauf, Suche und Reaktionen
+## Author: Kejith
+## Version: 0.1.0
+## IconTexture: Interface\AddOns\Ravenpost\Media\Logo
+## Category-enUS: Chat & Communication
+## AddonCompartmentFunc: Ravenpost_OnCompartmentClick
+## AddonCompartmentFuncOnEnter: Ravenpost_OnCompartmentEnter
+## AddonCompartmentFuncOnLeave: Ravenpost_OnCompartmentLeave
+## SavedVariables: RavenpostDB
+
+Locales.lua
+Core/Core.lua
+Core/Text.lua
+Core/Store.lua
+Core/Filters.lua
+Core/Players.lua
+Core/Comm.lua
+Core/Engine.lua
+Core/Notify.lua
+UI/Theme.lua
+UI/Skin.lua
+UI/Widgets.lua
+UI/Messages.lua
+UI/Pane.lua
+UI/Emoji.lua
+UI/ChatList.lua
+UI/Profile.lua
+UI/Settings.lua
+UI/Window.lua
+UI/Toast.lua
+UI/Minimap.lua
+Main.lua

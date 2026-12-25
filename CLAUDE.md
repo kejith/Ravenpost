@@ -1,0 +1,54 @@
+# Ravenpost
+
+Messenger addon for World of Warcraft: Forever (Interface 16001, Lua 5.1).
+
+## Rules
+
+- Everything versioned is English; German exists only in `Locales.lua`. The English text is the key: `L["..."]`.
+- Clean room: never read or copy code, art or sounds of WIM (all rights reserved) or of Telegram. No Telegram branding.
+- Privacy: no account numbers, private paths or character names in versioned files.
+- Explanations in the interface go behind the "?" of a setting, not into visible text.
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `Core/` | No frames. `Engine` (chat events, sending, lockdown), `Store` (saved variables, search, retention), `Comm` (addon messages, format in its header), `Notify`, `Filters`, `Players`, `Text` |
+| `UI/` | `Theme` (colors, fonts), `Skin` (art of the game's own windows for the `forever` theme), `Widgets` (shared controls), `Window` (main window, pop-outs), `ChatList`, `Pane` (one conversation; popped out, its header is the title bar), `Messages` (bubbles), `Profile`, `Settings`, `Toast`, `Emoji`, `Minimap` |
+| `Main.lua` | Startup, slash commands, bindings, hand-over from the game's own chat input |
+| `tests/wowsim.lua` | Simulated client: anchors, sizes, timers, chat API. Unknown methods and globals are errors |
+| `tests/simhost.py` | Text measuring and painting for the simulation |
+| `scripts/build_media.py` | Generates all textures and sounds, and the fonts from Inter |
+
+Modules talk through `ns.Fire` / `ns.Listen` (`MESSAGE`, `INCOMING`, `CHATS`, `READ`, `SETTING`, `LOCK`, ...).
+
+## Pitfalls
+
+- Chat lockdown: event arguments can be secret values. Check `ns.IsSecret` before any comparison or string operation.
+- Never hide a message in the default chat that has no chat here.
+- Never take the keyboard focus unasked: a running player would type.
+- Do not mix a corner anchor with an edge anchor (`TOPLEFT` + `RIGHT`): the simulation refuses it.
+- Never clear the anchors of a scroll child: the client then paints nothing of it.
+- Forever names are "First Last" without a realm, "First-Last" in links; `UnitName` returns the surname second, and only
+  after `PLAYER_LOGIN`. Use `ns.UnitFullName` and `ns.CleanName`.
+- Inline textures do not make a line taller.
+- Links are reported only to the frame that directly owns the font string, not to its parents.
+- `/who` about one person fires no `WHO_LIST_UPDATE`: the answer is only a system message. `Players` reads it with the game's own
+  `WHO_LIST_FORMAT`, which also works in languages that reorder it.
+- `C_FriendList.SendWho` and `AddFriend` are restricted. Menu entries use `command` for them: a slash command of the game,
+  run by Blizzard's `InsecureActionButtonTemplate` (not in combat).
+- House style, shared with the author's other addons: square areas with a 1px frame (`W.Box`, `W.Panel`, `W.Edge`), gold
+  accent, crimson only for the active or main action, no soft shadows or round corners, no avatars. Names always have the class color
+  (`Theme.PaintName`, `Theme.Named`), followed by the level in the muted color; groups and unknown people are neutral. The default theme
+  is `forever`; every palette defines the same keys.
+- The `forever` theme (`native = true`) swaps frames and controls for the game's own: `Skin.Bind(fn)` runs `fn(on)` at once and
+  after every theme change. Name atlases without the `-c60` suffix: the Forever client puts its bronze art in by itself. New
+  names also go into `tests/gameart.py`. Its areas are translucent, so a panel over other content needs the color `cover`.
+- `W.Field` hooks the focus scripts of its edit box: use `HookScript` on it, not `SetScript`.
+- The simulation is not the game. Taint, secure input and rendering need a check in the client.
+
+## Commands
+
+The `forever` shots show the game's art only with an export in `build/gameart` (Blizzard's, never commit it).
+
+`just check-fast`, `just check`, `just fmt`, `just shots`, `just images`, `just install`.
