@@ -4,6 +4,8 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
 - The info panel no longer cuts off a line in Spanish and Portuguese.
 
 ## [0.1.0] - 2026-12-25
