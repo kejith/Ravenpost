@@ -17,6 +17,7 @@
 ## SavedVariables: RavenpostDB
 ## X-Website: https://github.com/kejith/Ravenpost
 ## X-Curse-Project-ID: 1903237
+## X-Wago-ID: b6m0zzNP
 
 Locales.lua
 Locale_esES.lua
