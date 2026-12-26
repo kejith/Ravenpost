@@ -34,6 +34,8 @@ images: shots
 # Renew the banner and the pictures of the CurseForge page (needs build/gameart)
 store:
     uv run scripts/store_images.py
+    @# The WowUp Hub shows the screenshots of this folder.
+    @rm -rf .previews && mkdir .previews && cp docs/store/[0-9]*.jpg .previews/
 
 # What has to be updated by hand on CurseForge since the last release
 store-status:
