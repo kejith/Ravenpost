@@ -11,6 +11,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 - A group message calls you only when your name stands as a word of its own, not inside a longer one.
 - A filter no longer hides your own messages from the game's chat.
 - Your own messages in a community are no longer shown twice, counted as unread or marked as failed.
+
 ## [0.1.1] - 2026-12-25
 
 - The info panel no longer cuts off a line in Spanish and Portuguese.
