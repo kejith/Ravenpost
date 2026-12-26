@@ -388,10 +388,9 @@ end
 
 function Engine.Resend(chat, m)
     if m.st ~= 3 then return end
-    local text = m.x
     if not Engine.CanSend(chat) then return end
     Store.DeleteMessage(chat, m)
-    Engine.Send(chat, text)
+    Engine.Send(chat, m.x, m.q)
 end
 
 -- Default chat ----------------------------------------------------------------------------------------------------------------------

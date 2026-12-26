@@ -120,6 +120,15 @@ class Conversations(Case):
         self.assertEqual(self.texts("w:mirelle"), ["Hello", "again"])
         self.assertEqual(values(chat.messages)[-1].st, 0)
 
+    def test_resend_keeps_the_quote(self):
+        self.whisper("Hello")
+        chat = self.chat("w:mirelle")
+        self.ns.Engine.Send(chat, "again", values(chat.messages)[0])
+        self.game.advance(16)
+        self.ns.Engine.Resend(chat, values(chat.messages)[-1])
+        quote = values(chat.messages)[-1].q
+        self.assertEqual((quote.s, quote.x), ("Mirelle", "Hello"))
+
     def test_answer_from_elsewhere_clears_the_counter(self):
         self.whisper("Hello")
         self.sim.Chat("WHISPER_INFORM", "Hi", MIRELLE)
