@@ -104,6 +104,16 @@ local function confirmOwn(chat, text)
     end
 end
 
+-- Whether an event of a group or community is the echo of what the player said. Community senders are not always a
+-- name, so the GUID decides first. In whispers the event itself tells the direction.
+local function isOwn(def, sender, guid)
+    if def.own then return true end
+    if def.kind == "whisper" or def.kind == "bn" then return false end
+    local me = UnitGUID("player")
+    if me and not ns.IsSecret(me) and guid == me then return true end
+    return def.kind ~= "community" and ns.Lower(ns.CleanName(sender)) == ns.Lower(ns.PlayerName())
+end
+
 function Engine.Handle(event, ...)
     local def = EVENTS[event]
     if def.setting and not ns.settings[def.setting] then return end
@@ -111,12 +121,7 @@ function Engine.Handle(event, ...)
     local text, sender = a[1], a[2]
     if not text or text == "" then return end
 
-    local own = def.own
-    -- Group events echo what the player said. Community senders are not always a name, so the GUID decides first.
-    if def.kind ~= "whisper" and def.kind ~= "bn" then
-        own = a[12] == UnitGUID("player")
-            or def.kind ~= "community" and ns.Lower(ns.CleanName(sender)) == ns.Lower(ns.PlayerName())
-    end
+    local own = isOwn(def, sender, a[12])
     local verdict = not own and ns.Filters.Check(sender, text) or nil
     if verdict == "block" then return end
 
@@ -399,8 +404,7 @@ end
 local function chatFilter(_, event, text, sender, ...)
     if not ns.settings or ns.IsSecret(text, sender, ...) then return false end
     local def = EVENTS[event]
-    local mine = def.own or (select(10, ...)) == UnitGUID("player")
-    if not mine and ns.Filters.Check(sender, text) == "block" then return true end
+    if not isOwn(def, sender, (select(10, ...))) and ns.Filters.Check(sender, text) == "block" then return true end
     if not ns.settings.hideDefault or ns.Locked() then return false end
     if def.kind == "bn" then
         -- Hide only what has a chat here; without a BattleTag there is none.
