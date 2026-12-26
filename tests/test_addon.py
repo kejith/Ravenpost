@@ -166,6 +166,16 @@ class Conversations(Case):
         self.write(self.open("c:z2"), "wtb")
         self.assertEqual((values(self.sim.sent)[0].type, values(self.sim.sent)[0].target), ("CHANNEL", 2))
 
+    def test_own_community_message_is_the_echo_and_not_news(self):
+        where = {"base": "Community:12:3"}
+        self.sim.Chat("COMMUNITIES_CHANNEL", "hi", "Mirelle", self.game.lua.table_from(where))
+        self.write(self.open("club:12:3"), "yo")
+        sounds = len(self.sim.sounds)
+        self.sim.Chat("COMMUNITIES_CHANNEL", "yo", "Testheld", self.game.lua.table_from(where))
+        self.assertEqual(self.texts("club:12:3"), ["hi", "yo"])
+        self.assertEqual(values(self.chat("club:12:3").messages)[-1].st, 1)
+        self.assertEqual((self.chat("club:12:3").unread, len(self.sim.sounds)), (0, sounds))
+
     def test_groups_only_notify_when_named(self):
         self.sim.Chat("GUILD", "hello", MIRELLE)
         self.assertEqual(len(self.toasts()), 0)

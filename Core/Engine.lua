@@ -112,12 +112,11 @@ function Engine.Handle(event, ...)
     if not text or text == "" then return end
 
     local own = def.own
-        or (
-            def.kind ~= "bn"
-            and def.kind ~= "community"
-            and ns.Lower(ns.CleanName(sender)) == ns.Lower(ns.PlayerName())
-        )
-    if def.kind == "whisper" and not def.own then own = false end
+    -- Group events echo what the player said. Community senders are not always a name, so the GUID decides first.
+    if def.kind ~= "whisper" and def.kind ~= "bn" then
+        own = a[12] == UnitGUID("player")
+            or def.kind ~= "community" and ns.Lower(ns.CleanName(sender)) == ns.Lower(ns.PlayerName())
+    end
     local verdict = not own and ns.Filters.Check(sender, text) or nil
     if verdict == "block" then return end
 

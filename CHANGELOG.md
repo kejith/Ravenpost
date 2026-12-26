@@ -4,6 +4,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+- Your own messages in a community are no longer shown twice, counted as unread or marked as failed.
 ## [0.1.1] - 2026-12-25
 
 - The info panel no longer cuts off a line in Spanish and Portuguese.

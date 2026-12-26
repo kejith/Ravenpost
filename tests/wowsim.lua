@@ -738,7 +738,7 @@ end
 UnitClass = function() return "Warlock", "WARLOCK" end
 UnitExists = function(u) return Sim.units ~= nil and Sim.units[u] ~= nil end
 UnitIsPlayer = UnitExists
-UnitGUID = function(u) return "Player-1-" .. Sim.units[u].name end
+UnitGUID = function(u) return "Player-1-" .. (u == "player" and "Testheld" or Sim.units[u].name) end
 UnitTokenFromGUID = function(guid)
     for unit in pairs(Sim.units or {}) do
         if UnitGUID(unit) == guid then return unit end
