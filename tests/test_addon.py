@@ -717,7 +717,10 @@ class Extras(Case):
         self.ns.Comm.Receive(chat, chat.name, "H")
         self.assertTrue(self.ns.Comm.HasPeer(chat))
         self.sim.Chat("SYSTEM", "Mirelle has gone offline.", "")
-        self.assertFalse(self.ns.Comm.HasPeer(chat))
+        sent = len(self.sim.addon)
+        self.ns.Comm.React(chat, chat.messages[1], "fire")
+        self.store.MarkRead(chat)
+        self.assertEqual(len(self.sim.addon), sent)
 
     def test_garbage_and_strangers_are_ignored(self):
         for text in ("", "E", "Ezz", "Q1:2", "R", "E12:nonsense", "X"):
