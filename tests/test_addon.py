@@ -182,6 +182,13 @@ class Conversations(Case):
         self.sim.Chat("GUILD", "Testheld, are you there?", MIRELLE)
         self.assertEqual(len(self.toasts()), 1)
 
+    def test_a_name_counts_as_a_whole_word_only(self):
+        mentions = self.ns.Notify.Mentions
+        for text in ("Testheld?", "hi @testheld!", "Testheld's turn", "„Testheld“ …", "Testheld—now"):
+            self.assertTrue(mentions(text), text)
+        for text in ("Testhelden", "xTestheld", "Testheldä", "жTestheld", "nobody"):
+            self.assertFalse(mentions(text), text)
+
     def test_away_note(self):
         self.whisper("Hello")
         self.sim.Chat("AFK", "eating", MIRELLE)
