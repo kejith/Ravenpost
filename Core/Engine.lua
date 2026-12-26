@@ -397,7 +397,8 @@ end
 local function chatFilter(_, event, text, sender, ...)
     if not ns.settings or ns.IsSecret(text, sender, ...) then return false end
     local def = EVENTS[event]
-    if not def.own and ns.Filters.Check(sender, text) == "block" then return true end
+    local mine = def.own or (select(10, ...)) == UnitGUID("player")
+    if not mine and ns.Filters.Check(sender, text) == "block" then return true end
     if not ns.settings.hideDefault or ns.Locked() then return false end
     if def.kind == "bn" then
         -- Hide only what has a chat here; without a BattleTag there is none.

@@ -408,6 +408,11 @@ class Rules(Case):
         self.assertEqual(self.chat("w:mirelle").unread, 1)
         self.assertEqual(len(self.toasts()), 0)
 
+    def test_a_filter_never_hides_what_the_player_said(self):
+        self.ns.Filters.Add(self.game.lua.table_from({"text": "gold", "by": "text", "action": "block"}))
+        self.assertTrue(self.sim.Chat("SAY", "no gold here", "Testheld"))
+        self.assertFalse(self.sim.Chat("SAY", "cheap gold", MIRELLE))
+
     def test_broken_pattern_is_refused(self):
         self.assertFalse(self.ns.Filters.Valid(self.game.lua.table_from({"text": "(", "by": "pattern"})))
 
