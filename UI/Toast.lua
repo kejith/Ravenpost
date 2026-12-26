@@ -45,6 +45,16 @@ local function answer(t, on)
     layout()
 end
 
+-- Somebody is writing an answer here: such a toast is not taken away from them.
+local function writing(t) return t.edit:HasFocus() or t.edit:GetText() ~= "" end
+
+local function makeRoom()
+    for _, t in ipairs(Toast.active) do
+        if not writing(t) then return close(t) end
+    end
+    close(Toast.active[1])
+end
+
 local function create()
     local t = CreateFrame("Button", nil, UIParent)
     t:SetFrameStrata("DIALOG")
@@ -98,7 +108,7 @@ function Toast.Show(chat, title, text)
         if other.chat == chat then t = other end
     end
     if not t then
-        if #Toast.active >= MAX then close(Toast.active[1]) end
+        if #Toast.active >= MAX then makeRoom() end
         t = table.remove(Toast.free) or create()
         table.insert(Toast.active, t)
         answer(t, false)
@@ -136,6 +146,6 @@ end)
 -- Reading a chat elsewhere takes its toast away.
 ns.Listen("READ", function(chat)
     for _, t in ipairs(Toast.active) do
-        if t.chat == chat then return close(t) end
+        if t.chat == chat and not writing(t) then return close(t) end
     end
 end)

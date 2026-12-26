@@ -523,6 +523,19 @@ class Notifications(Case):
         self.assertEqual(values(self.sim.sent)[0].text, "yes")
         self.assertEqual((len(self.toasts()), self.chat("w:mirelle").unread), (0, 0))
 
+    def test_an_answer_being_written_keeps_its_toast(self):
+        self.whisper("Hello")
+        toast = self.toasts()[0]
+        toast.reply.Click(toast.reply)
+        toast.edit.Type(toast.edit, "half an ans")
+        for name in ("Aa", "Bb", "Cc", "Dd", "Ee"):
+            self.whisper("hi", name)
+        self.store.MarkRead(self.chat("w:mirelle"))
+        self.assertIn("Mirelle", [t.chat.name for t in self.toasts()])
+        self.assertEqual((len(self.toasts()), toast.edit.GetText(toast.edit)), (4, "half an ans"))
+        toast.edit.Press(toast.edit, "Enter")
+        self.assertNotIn("Mirelle", [t.chat.name for t in self.toasts()])
+
     def test_toast_goes_away(self):
         self.whisper("one")
         self.game.advance(7)
