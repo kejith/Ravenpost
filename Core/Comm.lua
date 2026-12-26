@@ -48,6 +48,11 @@ function Comm.Greet(chat)
     send(chat, "H")
 end
 
+-- Offline: an addon message now would only make the game report that nobody of that name is playing.
+function Comm.Forget(chat)
+    peers[chat.key], greeted[chat.key], Comm.typing[chat.key] = nil, nil, nil
+end
+
 -- Typing ---------------------------------------------------------------------------------------------------------------
 
 local lastTyping = {}

@@ -702,6 +702,14 @@ class Extras(Case):
         self.whisper("Answer")
         self.assertEqual(self.chat("w:mirelle").messages[3].q.x, "Question?")
 
+    def test_nothing_is_sent_to_a_peer_who_went_offline(self):
+        self.whisper("Hello")
+        chat = self.chat("w:mirelle")
+        self.ns.Comm.Receive(chat, chat.name, "H")
+        self.assertTrue(self.ns.Comm.HasPeer(chat))
+        self.sim.Chat("SYSTEM", "Mirelle has gone offline.", "")
+        self.assertFalse(self.ns.Comm.HasPeer(chat))
+
     def test_garbage_and_strangers_are_ignored(self):
         for text in ("", "E", "Ezz", "Q1:2", "R", "E12:nonsense", "X"):
             self.receive(text)

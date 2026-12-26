@@ -287,6 +287,7 @@ ns.On("CHAT_MSG_SYSTEM", function(_, text)
     end
     local chat = find(NOT_FOUND)
     if chat then
+        ns.Comm.Forget(chat)
         failWaiting(chat)
         note(chat, L["%s is not online."]:format(chat.name))
         return
@@ -294,6 +295,7 @@ ns.On("CHAT_MSG_SYSTEM", function(_, text)
     chat = find(ONLINE)
     if chat and chat.last > time() - 86400 then note(chat, L["%s is online."]:format(chat.name)) end
     chat = find(OFFLINE)
+    if chat then ns.Comm.Forget(chat) end
     if chat and chat.last > time() - 86400 then note(chat, L["%s went offline."]:format(chat.name)) end
 end)
 
@@ -301,6 +303,7 @@ ns.On("CHAT_MSG_BN_WHISPER_PLAYER_OFFLINE", function(_, ...)
     if ns.IsSecret(...) then return end
     local chat = Engine.BNetChat(ns.Players.BNetById((select(13, ...))))
     if chat then
+        ns.Comm.Forget(chat)
         failWaiting(chat)
         note(chat, L["%s is not online."]:format(chat.name))
     end

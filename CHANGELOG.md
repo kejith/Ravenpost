@@ -4,6 +4,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+- After a player went offline, no read receipt or reaction is sent to them, which made the game report an error.
 - A toast with a half written answer stays when more messages arrive or the chat is read elsewhere.
 - A group message calls you only when your name stands as a word of its own, not inside a longer one.
 - A filter no longer hides your own messages from the game's chat.
