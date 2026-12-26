@@ -57,16 +57,17 @@ local function inWord(char)
     return char:find("^%w") ~= nil or byte >= 195 and byte <= 223
 end
 
--- Whether a group message calls the player by name: as a word of its own, so "Al" is not called by "also".
+-- Whether a group message calls the player by name: at the start of a word, so "Ann" is not called by "planned".
+-- What follows stays open, because names get endings: "Anns", or the cases of languages such as Russian.
 function Notify.Mentions(text)
     local me = ns.Lower((UnitName("player")) or "")
     if me == "" then return false end
     local s = ns.Lower(ns.Text.Plain(text))
-    local from, to = s:find(me, 1, true)
+    local from = s:find(me, 1, true)
     while from do
         local before = s:sub(1, from - 1):match("[^\128-\191][\128-\191]*$")
-        if not inWord(before) and not inWord(s:sub(to + 1, to + 2)) then return true end
-        from, to = s:find(me, from + 1, true)
+        if not inWord(before) then return true end
+        from = s:find(me, from + 1, true)
     end
     return false
 end

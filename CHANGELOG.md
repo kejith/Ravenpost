@@ -8,7 +8,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 - Sending a failed reply again keeps the quoted message.
 - After a player went offline, no read receipt or reaction is sent to them, which made the game report an error.
 - A toast with a half written answer stays when more messages arrive or the chat is read elsewhere.
-- A group message calls you only when your name stands as a word of its own, not inside a longer one.
+- A group message no longer counts as calling you when your name only appears in the middle of another word.
 - A filter no longer hides your own messages from the game's chat.
 - Your own messages in a community are no longer shown twice, counted as unread or marked as failed.
 
