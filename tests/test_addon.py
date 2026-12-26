@@ -887,6 +887,11 @@ class Window(Case):
         self.assertIsNone(self.chat("w:mirelle"))
         self.assertIsNone(self.ns.UI.frame.pane.chat)
 
+    def test_search_command_without_a_text_opens_no_chat(self):
+        self.game.lua.globals().SlashCmdList.RAVENPOST("search")
+        self.assertIsNone(self.chat("w:search"))
+        self.assertTrue(self.ns.UI.IsShown())
+
     def test_slash_command(self):
         slash = self.game.g.SlashCmdList.RAVENPOST
         slash("Knarx hello you")

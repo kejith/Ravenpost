@@ -53,7 +53,7 @@ SlashCmdList.RAVENPOST = function(input)
         ns.Print(ns.settings.dnd and L["Do not disturb is on"] or L["Do not disturb is off"])
     elseif lower == "clear" then
         UI.ClearScreen()
-    elseif lower == "search" and rest ~= "" then
+    elseif lower == "search" then
         UI.Create():Show()
         UI.CloseSettings()
         ns.List.search.edit:SetText(rest)

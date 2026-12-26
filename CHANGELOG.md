@@ -4,6 +4,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+- `/raven search` without a text opens the window instead of a chat with somebody called "search".
 - Sending a failed reply again keeps the quoted message.
 - After a player went offline, no read receipt or reaction is sent to them, which made the game report an error.
 - A toast with a half written answer stays when more messages arrive or the chat is read elsewhere.
