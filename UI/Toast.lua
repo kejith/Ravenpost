@@ -90,7 +90,7 @@ local function create()
         if button == "LeftButton" then ns.UI.OpenWindow(chat, true) end
     end)
     t:SetScript("OnUpdate", function(_, elapsed)
-        if t:IsMouseOver() or t.edit:HasFocus() then
+        if t:IsMouseOver() or writing(t) then
             t.left = math.max(t.left, 2)
             t:SetAlpha(1)
             return

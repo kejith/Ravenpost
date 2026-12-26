@@ -542,6 +542,10 @@ class Notifications(Case):
         self.store.MarkRead(self.chat("w:mirelle"))
         self.assertIn("Mirelle", [t.chat.name for t in self.toasts()])
         self.assertEqual((len(self.toasts()), toast.edit.GetText(toast.edit)), (4, "half an ans"))
+        toast.edit.ClearFocus(toast.edit)
+        self.game.advance(60)
+        self.assertEqual([t.chat.name for t in self.toasts()], ["Mirelle"])
+        toast.edit.SetFocus(toast.edit)
         toast.edit.Press(toast.edit, "Enter")
         self.assertNotIn("Mirelle", [t.chat.name for t in self.toasts()])
 
