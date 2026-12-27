@@ -280,6 +280,28 @@ local FONTS = {
     title = { "semibold", 13 },
     badge = { "semibold", 9 },
 }
+-- A font file has the letters of some alphabets only, and a name or message may be in any of them. Like the game's own
+-- fonts, every font here is a family: the client takes the member that matches the text. Inter has Cyrillic itself.
+local families = {}
+local function family(key, native, face, size)
+    local name = ("RavenpostFamily%s%s%d"):format(key, native and "Game" or "Inter", size)
+    if not families[name] then
+        local roman = native and STANDARD_TEXT_FONT or FACES[face]
+        local members = {}
+        for alphabet, file in pairs({
+            roman = roman,
+            russian = native and "Fonts\\FRIZQT___CYR.TTF" or roman,
+            korean = "Fonts\\2002.TTF",
+            simplifiedchinese = "Fonts\\ARKai_T.ttf",
+            traditionalchinese = "Fonts\\blei00d.TTF",
+        }) do
+            members[#members + 1] = { alphabet = alphabet, file = file, height = size, flags = "" }
+        end
+        families[name] = CreateFontFamily(name, members)
+    end
+    return families[name]
+end
+
 Theme.Fonts = {}
 for key in pairs(FONTS) do
     Theme.Fonts[key] = CreateFont("RavenpostFont" .. key:sub(1, 1):upper() .. key:sub(2))
@@ -290,7 +312,7 @@ function Theme.ApplyFonts()
     for key, def in pairs(FONTS) do
         local size = def[3] and ns.settings.fontSize + def[2] or def[2]
         local font = Theme.Fonts[key]
-        font:SetFont(native and STANDARD_TEXT_FONT or FACES[def[1]], size, "")
+        font:SetFontObject(family(key, native, def[1], size))
         -- The game's own texts have a shadow.
         font:SetShadowOffset(1, -1)
         font:SetShadowColor(0, 0, 0, native and 1 or 0)

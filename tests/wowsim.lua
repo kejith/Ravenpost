@@ -602,11 +602,30 @@ function CreateFrame(kind, name, parent, template)
     end
     return f
 end
+function CreateFontFamily(name, members)
+    assert(not rawget(_G, name), "font name taken " .. name)
+    local f = { name = name, members = {} }
+    for _, member in ipairs(members) do
+        assert(host.has_file(member.file), "missing font " .. member.file)
+        assert(member.height > 0 and member.flags, "incomplete member")
+        f.members[member.alphabet] = member
+    end
+    for _, alphabet in ipairs({ "roman", "korean", "simplifiedchinese", "traditionalchinese", "russian" }) do
+        assert(f.members[alphabet], "the client wants a member for " .. alphabet)
+    end
+    _G[name] = f
+    return f
+end
 function CreateFont(name)
     local f = { name = name }
     function f:SetFont(file, size)
         assert(host.has_file(file), "missing font " .. file)
         self.file, self.size = file, size
+        touch()
+    end
+    -- A font that inherits from a family keeps one file for every alphabet.
+    function f:SetFontObject(family)
+        self.members, self.file, self.size = family.members, family.members.roman.file, family.members.roman.height
         touch()
     end
     function f:SetShadowOffset() end

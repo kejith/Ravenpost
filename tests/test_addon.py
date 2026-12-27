@@ -1077,6 +1077,19 @@ class NativeLook(Case):
         self.store.Set("theme", "stone")
         self.assertEqual(self.look(), before)
 
+    def test_every_font_can_write_cyrillic_in_every_theme(self):
+        regular = "Interface\\AddOns\\Ravenpost\\Media\\Fonts\\Inter-"
+        for theme in values(self.ns.Theme.ORDER):
+            self.store.Set("theme", theme)
+            self.store.Set("fontSize", 14)
+            for key, font in self.ns.Theme.Fonts.items():
+                russian = font.members.russian
+                if theme == "forever":
+                    self.assertEqual(russian.file, "Fonts\\FRIZQT___CYR.TTF")
+                else:
+                    self.assertTrue(russian.file.startswith(regular), (theme, key, russian.file))
+                self.assertEqual(russian.height, font.size)
+
     def test_title_bar_lies_above_the_frame_and_the_content_below(self):
         self.store.Set("theme", "forever")
         self.whisper("hi")

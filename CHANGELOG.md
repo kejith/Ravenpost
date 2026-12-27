@@ -4,6 +4,10 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
+- Cyrillic names and messages are readable in the default theme, which showed no letters for them.
+
 ## [0.2.0] - 2026-12-27
 
 - Close all windows at once, with a key of your choice or the new button in the title bar, which shows while more than one window is open. Hidden windows are closed too.
