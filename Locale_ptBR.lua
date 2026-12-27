@@ -117,7 +117,6 @@ ns.translations.ptBR = {
     ["Add friend"] = "Adicionar amigo",
     ["The game does not allow this in combat."] = "O jogo não permite isso em combate.",
     ["The game blocked an action: %s"] = "O jogo bloqueou uma ação: %s",
-    ["Commands do not run here. Copy the text (Ctrl+C) and paste it into the game's chat."] = "Comandos não funcionam aqui. Copie o texto (Ctrl+C) e cole no chat do jogo.",
     ["Ignore player"] = "Ignorar jogador",
     ["Ignore"] = "Ignorar",
     ["%s can no longer write to you."] = "%s não pode mais escrever para você.",
