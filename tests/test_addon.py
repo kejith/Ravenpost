@@ -209,26 +209,23 @@ class Conversations(Case):
         self.sim.Chat("AFK", "eating", MIRELLE)
         self.assertEqual(values(self.chat("w:mirelle").messages)[-1].x, "Away: eating")
 
-    def test_commands_never_reach_the_game_input(self):
+    def test_commands_go_to_the_game(self):
         self.whisper("Hello")
         pane = self.open("w:mirelle")
         edit = pane.composer.edit
         edit.Type(edit, "/w Nolc hi")
-        self.assertEqual(edit.GetText(edit), "/w Nolc hi")
-        edit.Press(edit, "Enter")
+        self.assertEqual((self.sim.openedChat, edit.GetText(edit)), ("/w Nolc hi", ""))
         self.write(pane, "  /dance")
-        self.assertEqual(edit.GetText(edit).strip(), "/dance")
-        self.assertIsNone(self.sim.openedChat)
+        self.assertEqual(self.sim.openedChat, "/dance")
         self.assertEqual(len(self.sim.sent), 0)
 
-    def test_toast_keeps_a_command_to_itself(self):
+    def test_toast_hands_a_command_to_the_game(self):
         self.whisper("Hello")
         toast = self.toasts()[0]
         toast.reply.Click(toast.reply)
         toast.edit.Type(toast.edit, "/dance")
         toast.edit.Press(toast.edit, "Enter")
-        self.assertEqual(toast.edit.GetText(toast.edit), "/dance")
-        self.assertIsNone(self.sim.openedChat)
+        self.assertEqual(self.sim.openedChat, "/dance")
         self.assertEqual(len(self.sim.sent), 0)
 
     def test_search_and_filters_ignore_case_beyond_ascii(self):

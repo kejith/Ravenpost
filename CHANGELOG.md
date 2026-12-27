@@ -4,7 +4,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
-- A text starting with `/` in a window or a toast is no longer passed to the game's chat input: an addon that writes there can make the game block the command. It stays selected, ready to copy, and a toast no longer sends it as a whisper.
+- A command typed in a toast goes to the game's chat input, as in a window, instead of being sent as a whisper.
 - Search, filters and name calls ignore the case of Cyrillic and accented letters.
 
 ## [0.2.1] - 2026-12-27
