@@ -8,7 +8,7 @@
 ## Notes-ptBR: Um mensageiro moderno para sussurros, Battle.net e chats de grupo: lista de conversas, balões, histórico, busca e reações
 ## Notes-ruRU: Современный мессенджер для шёпота, Battle.net и групповых чатов: список чатов, пузыри сообщений, история, поиск и реакции
 ## Author: Kejith
-## Version: 0.1.1
+## Version: 0.2.0
 ## IconTexture: Interface\AddOns\Ravenpost\Media\Logo
 ## Category-enUS: Chat & Communication
 ## AddonCompartmentFunc: Ravenpost_OnCompartmentClick
