@@ -76,6 +76,7 @@ local function create()
     t.field:SetPoint("BOTTOMRIGHT", -8, 7)
     t.edit = t.field.edit
     t.field.OnEnter = function(text)
+        if ns.Pane.RefuseCommand(t.edit, text) then return end
         local ok, why = ns.Engine.Send(t.chat, text)
         if ok then
             close(t)

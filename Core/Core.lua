@@ -84,6 +84,23 @@ function ns.Lower(s) return (strlower or string.lower)(s) end
 
 function ns.Upper(s) return (strupper or string.upper)(s) end
 
+-- Lower case for searching and matching: also the accented Latin capitals (U+00C0 to U+00DE, without the multiplication
+-- sign) and the Cyrillic ones (U+0400 to U+042F). The byte length stays. Never use it for keys in the saved variables:
+-- chats are stored under ns.Lower.
+function ns.Fold(s)
+    s = ns.Lower(s):gsub("\195([\128-\158])", function(byte)
+        if byte ~= "\151" then return "\195" .. string.char(byte:byte() + 32) end
+    end)
+    return (
+        s:gsub("\208([\128-\175])", function(byte)
+            local b = byte:byte()
+            if b < 144 then return "\209" .. string.char(b + 16) end
+            if b < 160 then return "\208" .. string.char(b + 32) end
+            return "\209" .. string.char(b - 32)
+        end)
+    )
+end
+
 -- Names. Forever has names that are unique in the region: first name and surname, no realm. The client writes them
 -- "First Last" and, inside links, "First-Last". Elsewhere "Name-Realm" of the own realm is the same person as "Name". --
 

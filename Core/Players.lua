@@ -327,10 +327,10 @@ end
 
 -- Names for the "new message" search.
 function Players.Suggest(query, limit)
-    query = ns.Lower(query)
+    query = ns.Fold(query)
     local out, seen = {}, {}
     local function add(name, key, bn, state)
-        if #out >= limit or seen[key] or not ns.Lower(name):find(query, 1, true) then return end
+        if #out >= limit or seen[key] or not ns.Fold(name):find(query, 1, true) then return end
         seen[key] = true
         out[#out + 1] = { name = name, bn = bn, state = state }
     end

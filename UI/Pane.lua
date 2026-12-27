@@ -357,14 +357,17 @@ function Pane:TextChanged(user)
     c.parts:SetText(parts > 1 and "×" .. parts or "")
     self:FitComposer()
     if not user or not self.chat then return end
-    if text:sub(1, 1) == "/" and text:find("%s") then
-        -- Commands belong to the game's own input: it may run what an addon must not.
-        c.edit:SetText("")
-        c.edit:ClearFocus()
-        ChatFrameUtil.OpenChat(text)
-        return
-    end
-    if not empty then ns.Comm.SendTyping(self.chat, true) end
+    -- A command is not typing to the other side.
+    if not empty and text:sub(1, 1) ~= "/" then ns.Comm.SendTyping(self.chat, true) end
+end
+
+-- Text an addon puts into the game's chat input is tainted: the game may then block the command, or later actions of
+-- that input. So a command stays where it was typed, marked for copying.
+function Pane.RefuseCommand(edit, text)
+    if ns.Trim(text):sub(1, 1) ~= "/" then return false end
+    edit:HighlightText()
+    ns.Print(L["Commands do not run here. Copy the text (Ctrl+C) and paste it into the game's chat."])
+    return true
 end
 
 function Pane:Submit()
@@ -375,12 +378,7 @@ function Pane:Submit()
         e:ClearFocus()
         return
     end
-    if text:sub(1, 1) == "/" then
-        e:SetText("")
-        e:ClearFocus()
-        ChatFrameUtil.OpenChat(text)
-        return
-    end
+    if Pane.RefuseCommand(e, text) then return end
     local ok, why = ns.Engine.Send(chat, text, self.reply)
     if not ok then
         if why then ns.Print(why) end

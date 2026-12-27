@@ -14,13 +14,13 @@ end
 
 function Filters.Match(rule, sender, text)
     if rule.off or not Filters.Valid(rule) then return false end
-    if rule.by == "sender" then return ns.Lower(sender):find(ns.Lower(rule.text), 1, true) ~= nil end
+    if rule.by == "sender" then return ns.Fold(sender):find(ns.Fold(rule.text), 1, true) ~= nil end
     local plain = ns.Text.Plain(text)
     if rule.by == "pattern" then
         local ok, hit = pcall(string.find, plain, rule.text)
         return ok and hit ~= nil
     end
-    return ns.Lower(plain):find(ns.Lower(rule.text), 1, true) ~= nil
+    return ns.Fold(plain):find(ns.Fold(rule.text), 1, true) ~= nil
 end
 
 function Filters.Check(sender, text)

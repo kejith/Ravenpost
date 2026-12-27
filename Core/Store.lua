@@ -142,13 +142,13 @@ end
 -- Folder: "all", "personal", "groups", "unread", "archive".
 function Store.List(folder, query)
     local out = {}
-    query = query and query ~= "" and ns.Lower(query) or nil
+    query = query and query ~= "" and ns.Fold(query) or nil
     for _, bucket in ipairs(Store.Buckets(Store.viewing)) do
         for _, chat in pairs(bucket) do
             local group = Store.IsGroup(chat)
             local ok
             if query then
-                ok = ns.Lower(chat.name):find(query, 1, true) ~= nil
+                ok = ns.Fold(chat.name):find(query, 1, true) ~= nil
             elseif folder == "archive" then
                 ok = chat.archived
             elseif chat.archived then
@@ -344,13 +344,13 @@ end
 -- Search: newest hits first, over one chat or all chats of the viewed character. ---------------------------------
 
 function Store.Search(query, chat, limit)
-    query = ns.Lower(ns.Trim(query))
+    query = ns.Fold(ns.Trim(query))
     local hits = {}
     if query == "" then return hits end
     for _, c in ipairs(chat and { chat } or Store.List("all")) do
         for i = #c.messages, 1, -1 do
             local m = c.messages[i]
-            if ns.Lower(ns.Text.Plain(m.x)):find(query, 1, true) then
+            if ns.Fold(ns.Text.Plain(m.x)):find(query, 1, true) then
                 hits[#hits + 1] = { chat = c, message = m, index = i }
             end
         end
