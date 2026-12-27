@@ -132,7 +132,8 @@ end
 function Pane:PlaceBar()
     local bar = self.header
     local dot = bar.dot:IsShown() and 11 or 0
-    local room = bar:GetWidth() - 9 - 90 - dot
+    local buttons = bar.closeAll and bar.closeAll:IsShown() and 110 or 90
+    local room = bar:GetWidth() - 9 - buttons - dot
     local status = math.ceil(bar.status:GetUnboundedStringWidth()) + 1
     local typing = self.chat and ns.Comm.IsTyping(self.chat)
     local name = math.ceil(bar.title:GetUnboundedStringWidth()) + 1

@@ -301,6 +301,7 @@ ns.translations.ruRU = {
     ["Answer the latest whisper"] = "Ответить на последний шёпот",
     ["Next unread chat"] = "Следующий непрочитанный чат",
     ["Hide or bring back all windows"] = "Скрыть или вернуть все окна",
+    ["Close all windows"] = "Закрыть все окна",
     ["/raven [name] [text], /raven settings, dnd, clear, search <text>"] = "/raven [имя] [текст], /raven settings, dnd, clear, search <текст>",
     ["WIM is active as well, so every whisper opens twice. Turn one of the two off in the addon list."] = "WIM тоже включён, поэтому каждый шёпот открывается дважды. Отключите один из них в списке модификаций.",
 }

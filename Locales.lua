@@ -302,6 +302,7 @@ local deDE = {
     ["Answer the latest whisper"] = "Letztes Flüstern beantworten",
     ["Next unread chat"] = "Nächster ungelesener Chat",
     ["Hide or bring back all windows"] = "Alle Fenster aus- oder einblenden",
+    ["Close all windows"] = "Alle Fenster schließen",
     ["/raven [name] [text], /raven settings, dnd, clear, search <text>"] = "/raven [Name] [Text], /raven settings, dnd, clear, search <Text>",
     ["WIM is active as well, so every whisper opens twice. Turn one of the two off in the addon list."] = "WIM ist auch aktiv, jedes Flüstern öffnet sich also doppelt. Schalte eines der beiden in der Addon-Liste aus.",
 }

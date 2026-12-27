@@ -7,6 +7,7 @@ local UI = { pops = {} }
 ns.UI = UI
 
 local BAR, LIST_WIDTH, NARROW = 25, 216, 480
+local POP_WIDTH, POP_HEIGHT, POP_MIN_WIDTH, POP_MIN_HEIGHT = 320, 300, 240, 180
 
 -- Window shell: shadow, title bar, moving, resizing and remembering where it was. ------------------------------------------------------
 
@@ -94,6 +95,8 @@ local function shell(name, key, width, height, minWidth, minHeight)
     local function stop()
         f:StopMovingOrSizing()
         savePlace(f)
+        -- Every window popped out from now on opens in this size; the main window has a layout of its own.
+        if f.placeKey ~= "main" then ns.db.popSize = { w = f:GetWidth(), h = f:GetHeight() } end
     end
     grip:SetScript("OnMouseDown", function() f:StartSizing("BOTTOMRIGHT") end)
     grip:SetScript("OnMouseUp", stop)
@@ -110,6 +113,13 @@ local function shell(name, key, width, height, minWidth, minHeight)
     end)
     f:Hide()
     return f
+end
+
+-- Offered in every title bar as soon as there is more than one window to close.
+local function closeAllButton(bar, neighbour)
+    bar.closeAll = W.BarButton(bar, "CloseAll", L["Close all windows"], function() UI.CloseAll() end)
+    bar.closeAll:SetPoint("RIGHT", neighbour, "LEFT", -3, 0)
+    bar.closeAll:Hide()
 end
 
 -- Main window ---------------------------------------------------------------------------------------------------------------------------------------
@@ -137,6 +147,7 @@ function UI.Create()
         function() Store.Set("dnd", not ns.settings.dnd) end
     )
     f.bar.dnd:SetPoint("RIGHT", f.bar.close, "LEFT", -3, 0)
+    closeAllButton(f.bar, f.bar.dnd)
     f.bar.lock = CreateFrame("Frame", nil, f.bar)
     f.bar.lock:SetSize(200, BAR)
     f.bar.lock:SetPoint("CENTER")
@@ -174,6 +185,7 @@ function UI.Create()
         local chat = f.pane.chat
         if chat and not UI.opening then f.pane:SetChat(chat) end
         PlaySound(SOUNDKIT and SOUNDKIT.IG_CHARACTER_INFO_OPEN or 839)
+        UI.ShowCloseAll()
     end)
     f:SetScript("OnHide", function()
         f:StopMovingOrSizing()
@@ -181,6 +193,7 @@ function UI.Create()
         f.pane.composer.edit:ClearFocus()
         ns.Emoji.Hide()
         W.HideMenu()
+        UI.ShowCloseAll()
     end)
     UI.Fit()
     UI.ShowDnd()
@@ -375,13 +388,47 @@ end
 
 local popCount, spare = 0, {}
 
+-- A closed window gives up its chat and waits for the next one.
+local function release(f)
+    local current = f.pane.chat
+    f.pane:SetChat(nil)
+    if current then UI.pops[current.key] = nil end
+    spare[#spare + 1] = f
+end
+
+-- A window opens where its slot was last, in the size last given to any popped out window.
+local function placePop(f)
+    local size = ns.db.popSize
+    local place = ns.db.windows and ns.db.windows[f.placeKey]
+    f:ClearAllPoints()
+    if place and place.x and place.y then
+        f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", place.x, place.y)
+    else
+        -- On the left above the game's chat, not in the middle where the character stands.
+        local step = (f.slot - 1) % 8 * 26
+        f:SetPoint("BOTTOMLEFT", 40 + step, 330 - step)
+    end
+    f:SetSize(
+        math.max(POP_MIN_WIDTH, size and size.w or POP_WIDTH),
+        math.max(POP_MIN_HEIGHT, size and size.h or POP_HEIGHT)
+    )
+end
+
 function UI.PopOut(chat, focus)
     local f = UI.pops[chat.key]
     if not f then
         f = table.remove(spare)
         if not f then
             popCount = popCount + 1
-            f = shell("RavenpostPop" .. popCount, "pop" .. popCount, 320, 300, 240, 180)
+            f = shell(
+                "RavenpostPop" .. popCount,
+                "pop" .. popCount,
+                POP_WIDTH,
+                POP_HEIGHT,
+                POP_MIN_WIDTH,
+                POP_MIN_HEIGHT
+            )
+            f.slot = popCount
             f.bar.dock = W.BarButton(f.bar, "Back", L["Back into the main window"], function()
                 local current = f.pane.chat
                 f:Hide()
@@ -394,21 +441,15 @@ function UI.PopOut(chat, focus)
             f.pane = ns.Pane.Create(f, { bar = f.bar })
             f.pane.frame:SetPoint("TOPLEFT", 0, -BAR)
             f.pane.frame:SetPoint("BOTTOMRIGHT")
+            closeAllButton(f.bar, f.bar.search)
+            f:SetScript("OnShow", function() UI.ShowCloseAll() end)
             f:SetScript("OnHide", function()
                 f:StopMovingOrSizing()
-                if UI.hiding then return end
-                local current = f.pane.chat
-                f.pane:SetChat(nil)
-                if current then UI.pops[current.key] = nil end
-                spare[#spare + 1] = f
+                if not UI.hiding then release(f) end
+                UI.ShowCloseAll()
             end)
-            if not (ns.db.windows and ns.db.windows[f.placeKey]) then
-                -- On the left above the game's chat, not in the middle where the character stands.
-                local step = (popCount - 1) % 8 * 26
-                f:ClearAllPoints()
-                f:SetPoint("BOTTOMLEFT", 40 + step, 330 - step)
-            end
         end
+        placePop(f)
         UI.pops[chat.key] = f
     end
     if UI.frame and UI.frame.pane.chat == chat then UI.CloseChat() end
@@ -419,6 +460,44 @@ function UI.PopOut(chat, focus)
     if focus then f.pane:Focus() end
     f:Raise()
     return f
+end
+
+local function shownWindows()
+    local count = UI.IsShown() and 1 or 0
+    for _, f in pairs(UI.pops) do
+        if f:IsShown() then count = count + 1 end
+    end
+    return count
+end
+
+function UI.ShowCloseAll()
+    local several = shownWindows() > 1
+    if UI.frame then UI.frame.bar.closeAll:SetShown(several) end
+    for _, f in pairs(UI.pops) do
+        -- Not yet there while the window is being built.
+        if f.bar.closeAll then
+            f.bar.closeAll:SetShown(several)
+            f.pane:PlaceHeader()
+        end
+    end
+end
+
+-- Close every window for good, as its own close button would. Those hidden for the moment do not come back.
+function UI.CloseAll()
+    local pops = {}
+    for _, f in pairs(UI.pops) do
+        pops[#pops + 1] = f
+    end
+    UI.hidden, UI.combatHid = nil, nil
+    for _, f in ipairs(pops) do
+        -- A hidden frame gets no OnHide from hiding it again.
+        if f:IsShown() then
+            f:Hide()
+        else
+            release(f)
+        end
+    end
+    if UI.frame then UI.frame:Hide() end
 end
 
 -- Clear the screen: all windows go, the same key brings them back. --------------------------------------------------------------------------------------------

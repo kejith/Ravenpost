@@ -11,6 +11,9 @@
     <Binding name="RAVENPOST_CLEAR" category="ADDONS">
         Ravenpost_Binding("clear")
     </Binding>
+    <Binding name="RAVENPOST_CLOSEALL" category="ADDONS">
+        Ravenpost_Binding("closeall")
+    </Binding>
     <Binding name="RAVENPOST_DND" category="ADDONS">
         Ravenpost_Binding("dnd")
     </Binding>

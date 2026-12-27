@@ -301,6 +301,7 @@ ns.translations.ptBR = {
     ["Answer the latest whisper"] = "Responder ao último sussurro",
     ["Next unread chat"] = "Próxima conversa não lida",
     ["Hide or bring back all windows"] = "Ocultar ou mostrar todas as janelas",
+    ["Close all windows"] = "Fechar todas as janelas",
     ["/raven [name] [text], /raven settings, dnd, clear, search <text>"] = "/raven [nome] [texto], /raven settings, dnd, clear, search <texto>",
     ["WIM is active as well, so every whisper opens twice. Turn one of the two off in the addon list."] = "O WIM também está ativo, então cada sussurro abre duas vezes. Desative um dos dois na lista de addons.",
 }

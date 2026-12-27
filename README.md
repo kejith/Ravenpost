@@ -34,7 +34,7 @@ the themes "Dark stone" and "Day"; a new installation starts with "WoW Forever",
 - `/raven` opens the window, `/raven Name text` writes to somebody, `/raven help` lists the rest.
 - Enter sends, double-click a message to reply, right-click for everything else, Tab goes to the next unread chat, the up
   arrow brings back what you sent.
-- Keys for open, answer, next unread, clear the screen and do not disturb are in the game's key bindings.
+- Keys for open, answer, next unread, clear the screen, close all windows and do not disturb are in the game's key bindings.
 
 Turn off other whisper addons such as WIM, or every whisper opens twice.
 

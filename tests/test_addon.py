@@ -56,6 +56,12 @@ class Case(unittest.TestCase):
     def toasts(self):
         return values(self.ns.Toast.active)
 
+    def fight(self, on=True):
+        self.sim.state.combat = on
+        self.sim.Fire("PLAYER_REGEN_DISABLED" if on else "PLAYER_REGEN_ENABLED")
+        if not on:
+            self.game.advance(1.2)
+
 
 class Conversations(Case):
     def test_messages_are_painted(self):
@@ -561,12 +567,6 @@ class OwnWindow(Case):
 
     toasts_only = False
 
-    def fight(self, on=True):
-        self.sim.state.combat = on
-        self.sim.Fire("PLAYER_REGEN_DISABLED" if on else "PLAYER_REGEN_ENABLED")
-        if not on:
-            self.game.advance(1.2)
-
     def test_every_situation(self):
         for change in ({}, {"resting": True}, {"instance": "party"}):
             self.setUp()
@@ -853,6 +853,90 @@ class Window(Case):
         pop.bar.dock.Click(pop.bar.dock)
         self.assertEqual(self.ns.UI.frame.pane.chat.key, "w:mirelle")
         self.assertIsNone(self.ns.UI.pops["w:mirelle"])
+
+    def windows(self):
+        """The main window with a chat and two popped out ones, one of them with a draft."""
+        self.whisper("one")
+        self.whisper("two", "Knarx-Rabenfels")
+        self.open("w:mirelle")
+        first = self.ns.UI.PopOut(self.chat("w:mirelle"))
+        first.pane.composer.edit.Type(first.pane.composer.edit, "draft")
+        second = self.ns.UI.PopOut(self.chat("w:knarx"))
+        return self.ns.UI.frame, first, second
+
+    def assert_closed(self, windows):
+        self.assertEqual([w.IsShown(w) for w in windows], [False] * len(windows))
+        self.assertEqual(list(self.ns.UI.pops), [])
+        self.ns.UI.ClearScreen()
+        self.assertEqual([w.IsShown(w) for w in windows], [False] * len(windows))
+        pane = self.ns.UI.PopOut(self.chat("w:mirelle")).pane
+        self.assertEqual(pane.composer.edit.GetText(pane.composer.edit), "draft")
+        self.assertEqual(self.texts("w:mirelle"), ["one"])
+
+    def test_close_all_button_shows_with_more_than_one_window(self):
+        self.whisper("one")
+        self.whisper("two", "Knarx-Rabenfels")
+        pop = self.ns.UI.PopOut(self.chat("w:mirelle"))
+        button = pop.bar.closeAll
+        self.assertFalse(button.IsShown(button))
+        other = self.ns.UI.PopOut(self.chat("w:knarx"))
+        self.assertTrue(button.IsShown(button))
+        other.Hide(other)
+        self.assertFalse(button.IsShown(button))
+        self.open("w:knarx")
+        main = self.ns.UI.frame
+        self.assertTrue(button.IsShown(button))
+        self.assertTrue(main.bar.closeAll.IsShown(main.bar.closeAll))
+
+    def test_close_all_by_button(self):
+        windows = self.windows()
+        button = windows[1].bar.closeAll
+        button.Click(button)
+        self.assert_closed(windows)
+
+    def test_close_all_by_key_includes_hidden_windows(self):
+        windows = self.windows()
+        self.ns.UI.ClearScreen()
+        self.game.g.Ravenpost_Binding("closeall")
+        self.assert_closed(windows)
+
+    def test_close_all_in_a_fight_brings_nothing_back_after_it(self):
+        windows = self.windows()
+        self.fight()
+        self.game.g.Ravenpost_Binding("closeall")
+        self.fight(False)
+        self.assert_closed(windows)
+
+    def resize(self, window, width, height):
+        window.SetSize(window, width, height)
+        window.grip.scripts.OnMouseUp(window.grip)
+
+    def size(self, window):
+        return window.GetWidth(window), window.GetHeight(window)
+
+    def test_popped_out_windows_share_the_last_given_size(self):
+        self.whisper("one")
+        self.whisper("two", "Knarx-Rabenfels")
+        first = self.ns.UI.PopOut(self.chat("w:mirelle"))
+        self.assertEqual(self.size(first), (320, 300))
+        second = self.ns.UI.PopOut(self.chat("w:knarx"))
+        self.resize(first, 260, 220)
+        self.assertEqual(self.size(second), (320, 300))
+        second.Hide(second)
+        self.assertEqual(self.size(self.ns.UI.PopOut(self.chat("w:knarx"))), (260, 220))
+        first.bar.scripts.OnDragStop(first.bar)
+        self.assertEqual(self.ns.db.popSize.w, 260)
+        main = self.ns.UI.Create()
+        self.resize(main, 500, 400)
+        self.assertEqual(self.ns.db.popSize.w, 260)
+
+    def test_the_shared_size_beats_the_old_size_of_a_window(self):
+        self.whisper("one")
+        self.ns.db.windows = self.game.lua.eval("{ pop1 = { x = 100, y = 600, w = 400, h = 350 } }")
+        self.ns.db.popSize = self.game.lua.eval("{ w = 280, h = 240 }")
+        pop = self.ns.UI.PopOut(self.chat("w:mirelle"))
+        self.assertEqual(self.size(pop), (280, 240))
+        self.assertEqual((pop.GetLeft(pop), pop.GetTop(pop)), (100, 600))
 
     def test_title_bar_is_the_header_of_a_popped_out_chat(self):
         self.whisper("Hello")

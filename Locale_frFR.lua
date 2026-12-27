@@ -301,6 +301,7 @@ ns.translations.frFR = {
     ["Answer the latest whisper"] = "Répondre au dernier chuchotement",
     ["Next unread chat"] = "Chat non lu suivant",
     ["Hide or bring back all windows"] = "Masquer ou réafficher les fenêtres",
+    ["Close all windows"] = "Fermer toutes les fenêtres",
     ["/raven [name] [text], /raven settings, dnd, clear, search <text>"] = "/raven [nom] [texte], /raven settings, dnd, clear, search <texte>",
     ["WIM is active as well, so every whisper opens twice. Turn one of the two off in the addon list."] = "WIM est aussi actif : chaque chuchotement s'ouvre deux fois. Désactivez l'un des deux dans la liste des addons.",
 }

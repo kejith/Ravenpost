@@ -8,6 +8,7 @@ BINDING_NAME_RAVENPOST_TOGGLE = L["Open or close the window"]
 BINDING_NAME_RAVENPOST_REPLY = L["Answer the latest whisper"]
 BINDING_NAME_RAVENPOST_NEXT = L["Next unread chat"]
 BINDING_NAME_RAVENPOST_CLEAR = L["Hide or bring back all windows"]
+BINDING_NAME_RAVENPOST_CLOSEALL = L["Close all windows"]
 BINDING_NAME_RAVENPOST_DND = L["Do not disturb"]
 
 function Ravenpost_Binding(action)
@@ -19,6 +20,8 @@ function Ravenpost_Binding(action)
         UI.NextUnread()
     elseif action == "clear" then
         UI.ClearScreen()
+    elseif action == "closeall" then
+        UI.CloseAll()
     elseif action == "dnd" then
         Store.Set("dnd", not ns.settings.dnd)
     end

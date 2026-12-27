@@ -23,6 +23,8 @@ Ten sounds of its own, from a chime to the call of a raven, and well-known ones 
 
 ![Three conversations in windows of their own](https://raw.githubusercontent.com/kejith/Ravenpost/main/docs/store/3-windows.jpg)
 
+Pop out as many as you like. New windows open in the size you last chose, and one button or key closes them all.
+
 ## Search and history
 
 Search over the whole history, limit it by count or age, delete by message, day or chat, copy as text or BBCode. The info panel shows level, class, race, guild and zone, as soon as the game has told them.

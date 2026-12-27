@@ -4,6 +4,8 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+- Close all windows at once, with a key of your choice or the new button in the title bar, which shows while more than one window is open. Hidden windows are closed too.
+- A popped out window opens in the size you last gave to any of them. Its place is still remembered for each window.
 - `/raven search` without a text opens the window instead of a chat with somebody called "search".
 - Sending a failed reply again keeps the quoted message.
 - Once the game has said that a player is offline, no more read receipts or reactions are sent to them.

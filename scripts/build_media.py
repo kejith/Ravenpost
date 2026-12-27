@@ -91,6 +91,7 @@ def icon(name, fn, size=64):
 def icons():
     icon("Menu", lambda p: [p.line((4, y), (20, y)) for y in (7, 12, 17)])
     icon("Close", lambda p: (p.line((6, 6), (18, 18)), p.line((18, 6), (6, 18))))
+    icon("CloseAll", lambda p: (p.line((8.5, 4), (20, 4), (20, 15.5)), p.box(4, 8, 16, 20), p.line((7.5, 11.5), (12.5, 16.5)), p.line((12.5, 11.5), (7.5, 16.5))))
     icon("Minimize", lambda p: p.line((6, 17), (18, 17)))
     icon("Back", lambda p: (p.line((20, 12), (5, 12)), p.line((11, 5.5), (4.5, 12), (11, 18.5))))
     icon("Search", lambda p: (p.ring(10.5, 10.5, 6.5), p.line((15.5, 15.5), (20, 20), w=2.4)))
