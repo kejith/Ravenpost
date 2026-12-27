@@ -117,6 +117,7 @@ ns.translations.ruRU = {
     ["Add friend"] = "Добавить в друзья",
     ["The game does not allow this in combat."] = "Игра не позволяет это в бою.",
     ["The game blocked an action: %s"] = "Игра заблокировала действие: %s",
+    ["Commands do not run here. Copy the text (Ctrl+C) and paste it into the game's chat."] = "Команды здесь не выполняются. Скопируйте текст (Ctrl+C) и вставьте его в игровой чат.",
     ["Ignore player"] = "Игнорировать игрока",
     ["Ignore"] = "В игнор",
     ["%s can no longer write to you."] = "%s больше не может вам писать.",

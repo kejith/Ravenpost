@@ -60,9 +60,9 @@ end
 -- Whether a group message calls the player by name: at the start of a word, so "Ann" is not called by "planned".
 -- What follows stays open, because names get endings: "Anns", or the cases of languages such as Russian.
 function Notify.Mentions(text)
-    local me = ns.Lower((UnitName("player")) or "")
+    local me = ns.Fold((UnitName("player")) or "")
     if me == "" then return false end
-    local s = ns.Lower(ns.Text.Plain(text))
+    local s = ns.Fold(ns.Text.Plain(text))
     local from = s:find(me, 1, true)
     while from do
         local before = s:sub(1, from - 1):match("[^\128-\191][\128-\191]*$")

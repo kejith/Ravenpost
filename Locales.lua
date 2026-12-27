@@ -118,6 +118,7 @@ local deDE = {
     ["Add friend"] = "Als Freund hinzufügen",
     ["The game does not allow this in combat."] = "Das erlaubt das Spiel im Kampf nicht.",
     ["The game blocked an action: %s"] = "Das Spiel hat eine Aktion blockiert: %s",
+    ["Commands do not run here. Copy the text (Ctrl+C) and paste it into the game's chat."] = "Befehle laufen hier nicht. Kopiere den Text (Strg+C) und füge ihn im Chat des Spiels ein.",
     ["Ignore player"] = "Spieler ignorieren",
     ["Ignore"] = "Ignorieren",
     ["%s can no longer write to you."] = "%s kann dir nicht mehr schreiben.",

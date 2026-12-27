@@ -12,7 +12,7 @@ chat list on the left and the conversation on the right.
 | Area | Features |
 | --- | --- |
 | Chats | Whispers, Battle.net, guild, officers, party, raid, instance, communities; say/yell and channels on request. Folders, pinning, muting, archive, drafts, any chat in its own window. A whisper opens its own window by itself (or shows a toast, or stays silent, for each situation); the minimap button and `/raven` show the main window |
-| Messages | Bubbles with sent/failed state, emoji, item links, clickable addresses, long texts split without breaking links, quick replies, `/` commands handed to the game |
+| Messages | Bubbles with sent/failed state, emoji, item links, clickable addresses, long texts split without breaking links, quick replies, `/` commands kept for copying into the game's chat |
 | Notifications | Open, toast or silent, chosen separately for world, city, instance and combat. Answer inside the toast. While the window is hidden in combat, new windows wait until the fight is over. One summary after a fight. The minimap button counts whispers and messages that name you. Ten sounds of its own and some of the game, chosen separately for whispers, Battle.net, your name, guild and groups. Do not disturb |
 | People | Names in class color with level and presence. The game tells the level of friends, guild and group members and of anybody in sight; for others "Who is this?" in the menu fetches it |
 | History | Search over everything, deletion per message, day or chat, limits by count and age, history of your other characters, copy as text or BBCode |

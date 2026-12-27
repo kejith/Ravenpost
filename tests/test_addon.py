@@ -209,11 +209,35 @@ class Conversations(Case):
         self.sim.Chat("AFK", "eating", MIRELLE)
         self.assertEqual(values(self.chat("w:mirelle").messages)[-1].x, "Away: eating")
 
-    def test_commands_go_to_the_game(self):
+    def test_commands_never_reach_the_game_input(self):
         self.whisper("Hello")
-        self.write(self.open("w:mirelle"), "/dance")
-        self.assertEqual(self.sim.openedChat, "/dance")
+        pane = self.open("w:mirelle")
+        edit = pane.composer.edit
+        edit.Type(edit, "/w Nolc hi")
+        self.assertEqual(edit.GetText(edit), "/w Nolc hi")
+        edit.Press(edit, "Enter")
+        self.write(pane, "  /dance")
+        self.assertEqual(edit.GetText(edit).strip(), "/dance")
+        self.assertIsNone(self.sim.openedChat)
         self.assertEqual(len(self.sim.sent), 0)
+
+    def test_toast_keeps_a_command_to_itself(self):
+        self.whisper("Hello")
+        toast = self.toasts()[0]
+        toast.reply.Click(toast.reply)
+        toast.edit.Type(toast.edit, "/dance")
+        toast.edit.Press(toast.edit, "Enter")
+        self.assertEqual(toast.edit.GetText(toast.edit), "/dance")
+        self.assertIsNone(self.sim.openedChat)
+        self.assertEqual(len(self.sim.sent), 0)
+
+    def test_search_and_filters_ignore_case_beyond_ascii(self):
+        self.whisper("\u041f\u0440\u0438\u0432\u0435\u0442 \u0401\u0436, \u00c4rmel")
+        for query in ("\u043f\u0440\u0438\u0432\u0435\u0442", "\u0451\u0416", "\u00e4RMEL"):
+            self.assertEqual(len(self.store.Search(query)), 1, query)
+        self.assertEqual(self.ns.Fold("\u042f\u0426\u0410\u042c"), "\u044f\u0446\u0430\u044c")
+        # The keys of stored chats stay as they were.
+        self.assertEqual(self.ns.Lower("\u042f"), "\u042f")
 
 
 class Surnames(Case):
