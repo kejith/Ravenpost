@@ -855,6 +855,13 @@ C_ChatInfo = {
     ReplaceIconAndGroupExpressions = function(t) return t end,
     GetChatLineText = function(id) return S.lines[id] and S.lines[id][1] end,
     GetChatLineSenderName = function(id) return S.lines[id] and S.lines[id][2] end,
+    -- A held back line: the third field is what it really says.
+    UncensorChatLine = function(id)
+        local line = S.lines[id]
+        if line and line[3] then
+            line[1], line[3] = line[3], nil
+        end
+    end,
 }
 C_Club = {
     GetClubInfo = function() return { name = "Raid night", shortName = "" } end,
@@ -966,6 +973,11 @@ end
 local line = 0
 function Sim.Chat(event, text, sender, extra)
     line = line + 1
+    -- A held back line: the event carries the note of the game, with the line number in its link.
+    if extra and extra.held then
+        text = text:format(line)
+        S.lines[line] = { text, sender, extra.held }
+    end
     extra = extra or {}
     local short = sender and sender:match("^[^%- ]+")
     local a = {

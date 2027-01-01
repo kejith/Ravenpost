@@ -159,6 +159,25 @@ function Engine.Handle(event, ...)
     ns.Fire("CHATS")
 end
 
+-- A message the game holds back as offensive arrives as a note with a link. The game's handler of that link rewrites only
+-- its own chat windows, so the saved text is replaced here. Line numbers start over with a new session, and the note is
+-- saved: only a line of the same person is taken.
+function Engine.Reveal(chat, m, line)
+    local ok, sender = pcall(C_ChatInfo.GetChatLineSenderName, line)
+    if not ok or not sender or ns.IsSecret(sender) then return end
+    if chat.kind == "bn" then
+        if not sender:find("|K", 1, true) then return end
+    elseif ns.Lower(ns.CleanName(sender)) ~= ns.Lower(m.s or "") then
+        return
+    end
+    pcall(C_ChatInfo.UncensorChatLine, line)
+    local ok2, text = pcall(C_ChatInfo.GetChatLineText, line)
+    if not ok2 or not text or ns.IsSecret(text) or text == "" then return end
+    m.x = text
+    ns.Fire("MESSAGE_CHANGED", chat, m)
+    ns.Fire("CHATS")
+end
+
 -- Chat lockdown: the client hides who writes what. Such messages stay in the default chat; what can be read once the
 -- lockdown is over is filed afterwards. -------------------------------------------------------------------------------------
 

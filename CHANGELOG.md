@@ -4,6 +4,7 @@ All notable changes to Ravenpost. The section of a version becomes the text of i
 
 ## [Unreleased]
 
+- A click on "Show Message" under a message the game holds back as offensive shows it in the window.
 - A command typed in a toast goes to the game's chat input, as in a window, instead of being sent as a whisper.
 - Search, filters and name calls ignore the case of Cyrillic and accented letters.
 

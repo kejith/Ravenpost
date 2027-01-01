@@ -87,6 +87,7 @@ local function createRow(view)
     b:EnableMouse(true)
     b:SetScript("OnMouseUp", released)
     W.LinkScripts(b, function() view:Menu(row.message) end)
+    b.Reveal = function(line) ns.Engine.Reveal(row.chat, row.message, line) end
     return row
 end
 
