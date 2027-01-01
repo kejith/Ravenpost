@@ -1032,6 +1032,26 @@ class Clicks(Case):
             self.sim.ClickLink(self.text(f"who needs {link}?"))
             self.assertEqual(self.sim.itemRef, target)
 
+    HELD = "Mirelle's message might be offensive. |Hcensoredmessage:%d|h[Show Message]|h"
+
+    def test_a_held_back_message_is_shown_after_a_click(self):
+        self.whisper(self.HELD, held="you fool")
+        pane = self.open("w:mirelle")
+        message = self.chat("w:mirelle").messages[1]
+        self.sim.ClickLink(pane.messages.rows[message].bubble.text)
+        self.assertEqual(self.texts("w:mirelle"), ["you fool"])
+        self.assertTrue(pane.messages.rows[message].bubble.text.GetText(pane.messages.rows[message].bubble.text).startswith("you fool"))
+        # The game's handler still gets the click and uncovers the line in its own chat.
+        self.assertTrue(self.sim.itemRef.startswith("censoredmessage:"))
+
+    def test_a_note_from_an_earlier_session_takes_no_text_of_somebody_else(self):
+        self.whisper(self.HELD, held="you fool")
+        note = self.texts("w:mirelle")[0]
+        line = int(note.split("censoredmessage:")[1].split("|")[0])
+        self.sim.state.lines[line] = self.game.lua.table_from(["something else", "Nolc-Berg"])
+        self.sim.ClickLink(self.open("w:mirelle").messages.rows[self.chat("w:mirelle").messages[1]].bubble.text)
+        self.assertEqual(self.texts("w:mirelle"), [note])
+
     def test_addresses_open_the_copy_dialog(self):
         self.sim.ClickLink(self.text("see https://example.org/a"))
         self.assertTrue(self.game.g.RavenpostDialog.IsShown(self.game.g.RavenpostDialog))

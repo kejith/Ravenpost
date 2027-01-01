@@ -804,6 +804,8 @@ function W.LinkScripts(frame, onRightClick)
     frame:SetHyperlinksEnabled(true)
     frame:SetScript("OnHyperlinkClick", function(self, link, text, button)
         if button == "RightButton" then return onRightClick() end
+        local line = tonumber(link:match("^censoredmessage:(%d+)"))
+        if line and self.Reveal then self.Reveal(line) end
         local url = link:match("^rpurl:(.+)$")
         if url then
             W.CopyText(L["Open link"], url)
